@@ -1,26 +1,340 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ---- Mio Social brand tokens ----
+     Every color is measured off their logo badge (the "mio social smoothie" swirl
+     on their cups), the most common exact pixel in each part of the swirl.
+     Strawberry leads; teal is the one sparing pop; the other fruit colors live
+     only in the swirl, the drawn cups and the fruit. */
+
+  /* Strawberry: the big pink-red sweep on the left of the swirl. The lead. */
+  --strawberry: #EA1E54;
+  --strawberry-deep: #D91942;   /* the swirl's shaded pink: buttons (white text 5.0:1) */
+  --strawberry-ink: #B8163A;    /* text on --strawberry-soft (5.4:1) */
+  --strawberry-soft: #FDE3E8;   /* pale wash of the strawberry */
+
+  /* Teal: the swirl's right side. The pop accent, used sparingly. */
+  --teal: #068A96;
+  --teal-deep: #156E85;         /* the swirl's dark teal: links + the dark band (5.5:1) */
+  --aqua: #2AAEA8;              /* the light teal splash */
+  --aqua-soft: #DDF1EF;         /* pale wash, like the teal wave on their menu flyer */
+
+  /* The fruit in the swirl: decoration only (cups, fruit, splash). */
+  --peel: #F67E30;              /* the orange band */
+  --mango: #F6B41E;             /* the mango-yellow band */
+  --mango-soft: #FDF0CF;
+  --kiwi: #AECC36;              /* the kiwi slice */
+  --leaf: #4E9A48;              /* the tropical leaves */
+  --blueberry: #3660A2;         /* the blueberries */
+
+  /* Neutrals */
+  --badge: #F9F9F3;             /* the badge's cream-white circle: page background */
+  --sticker: #FFFFFF;           /* the white wordmark: cards + surfaces */
+  --ink: #123636;               /* the wordmark's dark teal drop shadow: all text */
+  --ink-soft: #4A6464;          /* muted text (6.0:1 on --badge) */
+  --rim: #E1E6DF;               /* hairlines + card edges */
+  --bone: #F9F9F3;              /* text on dark bands */
+
+  /* Kindling site conventions: theme (docs/site-conventions.md, in Pilot Light) */
+  --background: var(--badge);
+  --foreground: var(--ink);
+  --surface: var(--sticker);
+  --border: var(--rim);
+  --muted-foreground: var(--ink-soft);
+  --brand: var(--strawberry-deep);
+  --brand-foreground: #FFFFFF;
+  --font-body: var(--font-nunito-sans);
+  --font-heading: var(--font-nunito);
+
+  /* style: soft and glossy like the logo (rounded everything, a soft drop
+     shadow like the one under the wordmark) */
+  --outline: var(--rim);
+  --outline-width: 1px;
+  --radius: 24px;
+  --radius-field: 16px;
+  --radius-button: 9999px;
+  --shadow: 0 6px 14px rgba(18, 54, 54, 0.10);
+  --shadow-button: 0 4px 8px rgba(18, 54, 54, 0.22);
+  --brand-soft: var(--strawberry-soft);
+  --brand-soft-foreground: var(--strawberry-ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* next/font variables, wired up in app/layout.tsx */
+  --font-display: var(--font-nunito);     /* the logo's letters: headlines */
+  --font-heading: var(--font-sniglet);    /* bubbly rounded: titles, buttons, labels */
+  --font-body: var(--font-nunito-sans);   /* body text */
+  --font-hand: var(--font-gochi);         /* marker lettering, like their easel board */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Tailwind v4 drops the pointer cursor; put it back on everything clickable */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+a[href],
+label[for],
+select,
+summary {
+  cursor: pointer;
+}
+
+/* iOS zooms the page when a focused field is under 16px */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    background: var(--badge);
+  }
+
+  body {
+    background: var(--badge);
+    color: var(--ink);
+    font-family: var(--font-nunito-sans), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+
+  h3,
+  h4 {
+    font-family: var(--font-sniglet), ui-rounded, system-ui, sans-serif;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+}
+
+.font-hand {
+  font-family: var(--font-gochi), "Comic Sans MS", cursive;
+  font-weight: 400;
+}
+
+/* Shared component classes live in the components layer, so Tailwind
+   utilities (hidden, md:inline-flex, padding overrides) always win over them. */
+@layer components {
+/* Small label above a heading */
+.eyebrow {
+  font-family: var(--font-sniglet), ui-rounded, sans-serif;
+  font-weight: 400;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--strawberry-deep);
+}
+
+.band {
+  padding: 5.5rem 1rem;
+}
+@media (max-width: 768px) {
+  .band {
+    padding: 3.75rem 1rem;
+  }
+}
+
+/* A page that ends on the dark teal band: the footer's swirl starts in teal */
+body:has([data-ends="teal"]) footer {
+  --footer-swirl: var(--teal-deep);
+}
+
+/* ---- Buttons: glossy pills, like the shiny drips in the logo ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 9999px;
+  font-family: var(--font-sniglet), ui-rounded, sans-serif;
+  font-weight: 400;
+  font-size: 1.1rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+/* Strawberry, with a glossy highlight along the top */
+.btn-berry {
+  color: #fff;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%),
+    var(--strawberry-deep);
+  box-shadow: var(--shadow-button), inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+}
+.btn-berry:hover {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 55%),
+    #C8173D;
+}
+
+/* White sticker button with an ink edge */
+.btn-sticker {
+  color: var(--ink);
+  background: var(--sticker);
+  box-shadow: var(--shadow-button), inset 0 0 0 2px var(--ink);
+}
+.btn-sticker:hover {
+  background: var(--aqua-soft);
+}
+
+/* On a dark or colored band */
+.btn-cream {
+  color: var(--ink);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 55%),
+    var(--badge);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+.btn-cream:hover {
+  background: #fff;
+}
+
+/* ---- Cards: white stickers with a soft shadow, like the cup stickers ---- */
+.sticker {
+  background: var(--sticker);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Text fields: big, soft and rounded; 16px text so iOS never zooms */
+.field {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--rim);
+  border-radius: var(--radius-field);
+  background: var(--sticker);
+  color: var(--ink);
+  font-size: 1rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.field::placeholder {
+  color: #8A9C9C;
+}
+.field:hover {
+  border-color: #C9D2CB;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px var(--aqua-soft);
+}
+.field[aria-invalid="true"] {
+  border-color: var(--strawberry-deep);
+  box-shadow: 0 0 0 4px var(--strawberry-soft);
+}
+
+/* A row that scrolls sideways without showing a scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Text link in the brand's dark teal */
+.link {
+  color: var(--teal-deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.link:hover {
+  color: var(--strawberry-deep);
+}
+
+/* Entrance: content rises in once on load */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise-in {
+  animation: rise-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.rise-in-2 {
+  animation-delay: 0.08s;
+}
+.rise-in-3 {
+  animation-delay: 0.16s;
+}
+.rise-in-4 {
+  animation-delay: 0.24s;
+}
+} /* end @layer components */
+
+/* ---- Store popups ---- */
+.sheet-scrim {
+  background: rgba(18, 54, 54, 0.45);
+  animation: scrim-in 0.2s ease both;
+}
+.sheet-up {
+  animation: sheet-up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.sheet-side {
+  animation: sheet-side 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes scrim-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+@keyframes sheet-side {
+  from {
+    transform: translateX(48px);
+    opacity: 0;
+  }
+}
+
+/* The toast that confirms something went into the bag */
+.toast-in {
+  animation: toast-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes toast-in {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
