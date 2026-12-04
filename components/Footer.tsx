@@ -77,6 +77,12 @@ export default async function Footer() {
           </svg>
           Follow us on Facebook
         </a>
+        <p style={{ color: "rgba(249,249,243,0.7)" }}>
+          Website by{" "}
+          <a href="https://www.kindlingdigital.org/" target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--mango)] hover:underline">
+            Kindling Digital
+          </a>
+        </p>
       </div>
 
       {/* Google's required notice; it stands in for the floating reCAPTCHA badge */}

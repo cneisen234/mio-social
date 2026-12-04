@@ -6,9 +6,8 @@
 // isn't confirmed is marked `placeholder: true` here only. Nothing on a page
 // ever says it's a placeholder.
 
-// LAUNCH: a stand-in until the site has its real domain. The sitemap, robots.txt
-// and share links all read it from here.
-export const siteUrl = "https://miosocial.example";
+// The live address. The sitemap, robots.txt and share links all read it from here.
+export const siteUrl = "https://www.miosocialmi.com";
 
 export const TIME_ZONE = "America/Detroit"; // Mio, Michigan (Eastern time)
 
