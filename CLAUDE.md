@@ -16,6 +16,7 @@ Smoothie and refresher shop in Mio, MI. **Going live** (Chris, 2026-12-04); it s
 - No owner name or real phone. The email is theirs (Chris, 2026-12-04).
 - Winter hours are Monday to Friday, 11 to 6 (Chris, 2026-12-04). Closed weekends is his assumption. Their Google listing is out of date, so don't use it.
 - No contact form unless Chris asks for one.
+- **Share picture:** the swirl logo (Chris, 2026-12-04), `app/opengraph-image.png`.
 - **Never show a payment-method line** like "cash or card".
 - **No online ordering** (Chris, 2026-12-04). `/menu` lists the drinks, and people order at the shop.
 - The 404 page has playful wording because Chris asked for it here.

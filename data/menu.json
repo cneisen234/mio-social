@@ -1,9 +1,10 @@
 {
-  "_note": "Drink names are from their own menu boards on the trailer (pink-trailer, trailer-sky photos): Smoothies, Refreshers, Horchata, Coffee Mocha Latte, and the Add Boba box (Mango, Strawberry, Green Apple). No prices: the boards are too small to read for sure. Colors are for the drawn cups.",
+  "_note": "Drink names are from their own menu boards on the trailer (pink-trailer, trailer-sky photos): Smoothies, Refreshers, Horchata, Coffee Mocha Latte, and the Add Boba box (Mango, Strawberry, Green Apple, Watermelon). No prices: the boards are too small to read for sure. Colors are for the drawn cups.",
   "boba": [
     { "id": "mango", "name": "Mango", "color": "#F7A21B" },
     { "id": "strawberry", "name": "Strawberry", "color": "#E5304E" },
-    { "id": "green-apple", "name": "Green Apple", "color": "#9CCB3B" }
+    { "id": "green-apple", "name": "Green Apple", "color": "#9CCB3B" },
+    { "id": "watermelon", "name": "Watermelon", "color": "#F2576B" }
   ],
   "categories": [
     {
@@ -17,7 +18,7 @@
         { "id": "strawberry", "name": "Strawberry", "look": { "top": "#F27A92", "bottom": "#EA1E54", "lid": "dome" } },
         { "id": "strawberry-banana", "name": "Strawberry Banana", "look": { "top": "#F7B2C0", "bottom": "#EA1E54", "lid": "dome" } },
         { "id": "banana", "name": "Banana", "look": { "top": "#F7E3A0", "bottom": "#F2CF5B", "lid": "dome" } },
-        { "id": "pineapple", "name": "Pineapple", "look": { "top": "#F9DB6A", "bottom": "#F6B41E", "lid": "dome" } },
+        { "id": "hawaiian", "name": "Hawaiian", "look": { "top": "#F9DB6A", "bottom": "#F6B41E", "lid": "dome" } },
         { "id": "mixed-berry", "name": "Mixed Berry", "look": { "top": "#A98BC9", "bottom": "#6B4C9A", "lid": "dome" } }
       ]
     },
