@@ -11,6 +11,8 @@ Smoothie and refresher shop in Mio, MI. **Going live** (Chris, 2026-12-04); it s
 - **The pieces:** the `Swirl` ribbon between sections, the drawn `Cup` and `Fruit`, and the easel board as the open sign.
 
 ## Decisions
+- **The astronaut picture** (`public/brand/mio-social-astronauts.webp`) is the owners' new logo. It doesn't replace the swirl. `Poster` shows it on Home, About Us and Menu (Chris, 2026-12-04).
+- **The menu matches the owners' menu picture exactly** (Chris, 2026-12-04): same sections, order and names.
 - The name is "Mio Social". Pages can use variations, like "Mio Social Smoothies".
 - 339 E Miller Rd is confirmed.
 - No owner name or real phone. The email is theirs (Chris, 2026-12-04).

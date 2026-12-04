@@ -2,29 +2,25 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Swirl from "@/components/Swirl";
-import Cup from "@/components/Cup";
+import Poster from "@/components/Poster";
 import { shop, parade } from "@/lib/mio-social";
-import { findDrink } from "@/lib/menu";
 
 export const metadata: Metadata = {
   title: "About Us",
   description: "Mio Social is a smoothie cafe in Mio, Michigan, looking to bring our communities together.",
 };
 
-// About Us: the "social" in Mio Social. Two cups clinking up top, then the
+// About Us: the "social" in Mio Social. Their astronauts up top, then the
 // things they've done together with Mio: the Fourth of July float, the pink
 // trailer at local events, and their new home on Miller Road. Only facts from
 // their own posts and Up North Voice (lib/mio-social.ts).
-
-const STRAWBERRY = findDrink("strawberry")!.look;
-const MANGO = findDrink("mango")!.look;
 
 export default function AboutPage() {
   return (
     <>
       {/* ---------------- HERO ---------------- */}
       <section className="overflow-hidden px-4 pb-14 pt-10 md:pb-20 md:pt-16">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1.2fr_1fr]">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1fr_1.1fr]">
           <div className="text-center md:text-left">
             <p className="eyebrow rise-in">about us</p>
             <h1 className="rise-in rise-in-2 mt-3 text-[clamp(3rem,7.6vw,5.6rem)] lowercase">a smoothie cafe in mio</h1>
@@ -33,17 +29,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          {/* two cups, clinking */}
-          <div className="rise-in rise-in-3 relative mx-auto flex h-[260px] w-[280px] items-end justify-center sm:h-[320px] sm:w-[340px]" aria-hidden="true">
-            <Cup look={STRAWBERRY} className="absolute bottom-0 left-[6%] h-[88%] w-auto -rotate-[14deg] drop-shadow-[0_12px_16px_rgba(18,54,54,0.18)]" />
-            <Cup look={MANGO} className="absolute bottom-0 right-[6%] h-[88%] w-auto rotate-[14deg] drop-shadow-[0_12px_16px_rgba(18,54,54,0.18)]" />
-            {/* the clink */}
-            <svg viewBox="0 0 80 60" className="absolute left-1/2 top-[2%] w-[70px] -translate-x-1/2">
-              <path d="M40 30 V6" stroke="var(--strawberry)" strokeWidth="5" strokeLinecap="round" />
-              <path d="M30 34 L14 20" stroke="var(--peel)" strokeWidth="5" strokeLinecap="round" />
-              <path d="M50 34 L66 20" stroke="var(--teal)" strokeWidth="5" strokeLinecap="round" />
-            </svg>
-          </div>
+          <Poster preload sizes="(min-width: 768px) 600px, 100vw" className="rise-in rise-in-3 mx-auto w-full max-w-[600px] rotate-[1.5deg]" />
         </div>
       </section>
 

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/Logo";
 import Swirl from "@/components/Swirl";
+import Poster from "@/components/Poster";
 import Cup from "@/components/Cup";
 import Fruit, { type FruitName } from "@/components/Fruit";
 import OpenSign from "@/components/OpenSign";
@@ -26,10 +27,10 @@ const FRUITS: { name: FruitName; label: string }[] = [
 const drinks = (ids: string[]) => ids.map((id) => findDrink(id)!);
 const FEATURED = [
   ["Smoothies", "smoothies", drinks(["strawberry-banana", "peach", "mixed-berry"])],
-  ["Refreshers", "refreshers", drinks(["strawberry-acai", "kiwi-mint", "dragonfruit"])],
+  ["Refreshers", "refreshers", drinks(["strawberry-acai", "kiwi-mint", "dragonfruit-elderberry"])],
 ] as const;
 // The hero's cup: a mango smoothie with mango boba
-const HERO_CUP = { ...findDrink("mango")!.look, boba: bobaFlavors[0].color };
+const HERO_CUP = { ...findDrink("mango")!.look, boba: bobaFlavors.find((f) => f.id === "mango")!.color };
 
 export default function Home() {
   return (
@@ -106,8 +107,12 @@ export default function Home() {
 
       <Swirl top="var(--strawberry)" bottom="var(--badge)" flip />
 
-      {/* ---------------- PICK A FRUIT ---------------- */}
+      {/* ---------------- PICK A FRUIT, under their astronauts ---------------- */}
       <section className="band">
+        <Poster
+          sizes="(min-width: 900px) 860px, 100vw"
+          className="mx-auto -mt-[84px] mb-11 max-w-[860px] -rotate-[1.2deg] md:-mt-[150px] md:mb-[72px]"
+        />
         <div className="mx-auto max-w-6xl text-center">
           <h2 className="text-[clamp(2.2rem,5vw,3.4rem)] lowercase">pick your fruit</h2>
           <ul className="mx-auto mt-10 grid max-w-4xl grid-cols-3 gap-4 sm:gap-6 md:grid-cols-6">

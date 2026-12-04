@@ -12,8 +12,8 @@ export type CupLook = {
   bottom: string;
   /** true for classic dark pearls, or a color for fruit boba */
   boba?: boolean | string;
-  /** "dome" for smoothies, "flat" for refreshers */
-  lid?: "dome" | "flat";
+  /** "dome" for smoothies, "flat" for refreshers, "hot" for a paper cup */
+  lid?: "dome" | "flat" | "hot";
   /** a refresher: clear, with fruit slices floating */
   slices?: string;
 };
@@ -23,6 +23,7 @@ const CUP = "M16 52 L104 52 L93 178 Q92 186 84 186 L36 186 Q28 186 27 178 Z";
 export default function Cup({ look, className = "" }: { look: CupLook; className?: string }) {
   const id = useId().replace(/:/g, "");
   const lid = look.lid ?? "dome";
+  if (lid === "hot") return <HotCup look={look} id={id} className={className} />;
   return (
     <svg viewBox="0 0 120 200" className={className} aria-hidden="true">
       <defs>
@@ -83,6 +84,40 @@ export default function Cup({ look, className = "" }: { look: CupLook; className
       <rect x="10" y="48" width="100" height="8" rx="4" fill="#fff" stroke="rgba(18,54,54,0.28)" strokeWidth="2" />
 
       {/* their swirl sticker on the cup */}
+      <circle cx="60" cy="112" r="21" fill="#fff" />
+      <image href="/brand/mio-social-badge.svg" x="41" y="93" width="38" height="38" />
+    </svg>
+  );
+}
+
+/** Coffee and hot tea: a paper cup with a sleeve in the drink's color, and steam. */
+function HotCup({ look, id, className }: { look: CupLook; id: string; className: string }) {
+  return (
+    <svg viewBox="0 0 120 200" className={className} aria-hidden="true">
+      <defs>
+        <clipPath id={`cup-${id}`}>
+          <path d={CUP} />
+        </clipPath>
+      </defs>
+
+      {/* steam */}
+      <g fill="none" stroke={look.bottom} strokeWidth="4" strokeLinecap="round" opacity="0.35">
+        <path d="M48 28 q-7 -6 0 -12 t0 -12" />
+        <path d="M70 28 q-7 -6 0 -12 t0 -12" />
+      </g>
+
+      <g clipPath={`url(#cup-${id})`}>
+        <rect x="0" y="50" width="120" height="140" fill="#fff" />
+        <rect x="0" y="80" width="120" height="66" fill={look.bottom} />
+        <path d="M24 60 L32 60 L38 176 L33 176 Z" fill="#fff" opacity="0.25" />
+        <path d="M92 52 H110 V190 H80 Z" fill="rgba(18,54,54,0.07)" />
+      </g>
+      <path d={CUP} fill="none" stroke="rgba(18,54,54,0.28)" strokeWidth="2" />
+
+      {/* lid */}
+      <path d="M20 48 L24 38 Q25 35 29 35 H91 Q95 35 96 38 L100 48 Z" fill="#fff" stroke="rgba(18,54,54,0.28)" strokeWidth="2" strokeLinejoin="round" />
+      <rect x="10" y="46" width="100" height="10" rx="5" fill="#fff" stroke="rgba(18,54,54,0.28)" strokeWidth="2" />
+
       <circle cx="60" cy="112" r="21" fill="#fff" />
       <image href="/brand/mio-social-badge.svg" x="41" y="93" width="38" height="38" />
     </svg>
