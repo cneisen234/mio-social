@@ -1,13 +1,10 @@
 {
-  "_note": "DEMO MENU (code-only note, never shown on the site). Drink names are from their own menu boards on the trailer (pink-trailer.jpg, trailer-sky.jpg): Smoothies, Refreshers, Horchata, Coffee Mocha Latte, and the Add Boba box (Mango, Strawberry, Green Apple). Prices are made up for the demo (the boards show one price per section, too small to read for sure). Colors are for the drawn cups.",
-  "boba": {
-    "priceCents": 100,
-    "flavors": [
-      { "id": "mango", "name": "Mango", "color": "#F7A21B" },
-      { "id": "strawberry", "name": "Strawberry", "color": "#E5304E" },
-      { "id": "green-apple", "name": "Green Apple", "color": "#9CCB3B" }
-    ]
-  },
+  "_note": "Drink names are from their own menu boards on the trailer (pink-trailer, trailer-sky photos): Smoothies, Refreshers, Horchata, Coffee Mocha Latte, and the Add Boba box (Mango, Strawberry, Green Apple). No prices: the boards are too small to read for sure. Colors are for the drawn cups.",
+  "boba": [
+    { "id": "mango", "name": "Mango", "color": "#F7A21B" },
+    { "id": "strawberry", "name": "Strawberry", "color": "#E5304E" },
+    { "id": "green-apple", "name": "Green Apple", "color": "#9CCB3B" }
+  ],
   "categories": [
     {
       "id": "smoothies",
@@ -15,13 +12,13 @@
       "heading": "mio social smoothies",
       "boba": true,
       "items": [
-        { "id": "peach", "name": "Peach", "priceCents": 750, "look": { "top": "#FBC08A", "bottom": "#F67E30", "lid": "dome" } },
-        { "id": "mango", "name": "Mango", "priceCents": 750, "look": { "top": "#F9C846", "bottom": "#F6B41E", "lid": "dome" } },
-        { "id": "strawberry", "name": "Strawberry", "priceCents": 750, "look": { "top": "#F27A92", "bottom": "#EA1E54", "lid": "dome" } },
-        { "id": "strawberry-banana", "name": "Strawberry Banana", "priceCents": 750, "look": { "top": "#F7B2C0", "bottom": "#EA1E54", "lid": "dome" } },
-        { "id": "banana", "name": "Banana", "priceCents": 750, "look": { "top": "#F7E3A0", "bottom": "#F2CF5B", "lid": "dome" } },
-        { "id": "pineapple", "name": "Pineapple", "priceCents": 750, "look": { "top": "#F9DB6A", "bottom": "#F6B41E", "lid": "dome" } },
-        { "id": "mixed-berry", "name": "Mixed Berry", "priceCents": 750, "look": { "top": "#A98BC9", "bottom": "#6B4C9A", "lid": "dome" } }
+        { "id": "peach", "name": "Peach", "look": { "top": "#FBC08A", "bottom": "#F67E30", "lid": "dome" } },
+        { "id": "mango", "name": "Mango", "look": { "top": "#F9C846", "bottom": "#F6B41E", "lid": "dome" } },
+        { "id": "strawberry", "name": "Strawberry", "look": { "top": "#F27A92", "bottom": "#EA1E54", "lid": "dome" } },
+        { "id": "strawberry-banana", "name": "Strawberry Banana", "look": { "top": "#F7B2C0", "bottom": "#EA1E54", "lid": "dome" } },
+        { "id": "banana", "name": "Banana", "look": { "top": "#F7E3A0", "bottom": "#F2CF5B", "lid": "dome" } },
+        { "id": "pineapple", "name": "Pineapple", "look": { "top": "#F9DB6A", "bottom": "#F6B41E", "lid": "dome" } },
+        { "id": "mixed-berry", "name": "Mixed Berry", "look": { "top": "#A98BC9", "bottom": "#6B4C9A", "lid": "dome" } }
       ]
     },
     {
@@ -30,11 +27,11 @@
       "heading": "mio social refreshers",
       "boba": true,
       "items": [
-        { "id": "peach-mango", "name": "Peach Mango", "priceCents": 700, "look": { "top": "#FBC47A", "bottom": "#F67E30", "lid": "flat", "slices": "#F6B41E" } },
-        { "id": "strawberry-acai", "name": "Strawberry Açaí", "priceCents": 700, "look": { "top": "#F7889F", "bottom": "#EA1E54", "lid": "flat", "slices": "#EA1E54" } },
-        { "id": "blackberry-lychee", "name": "Blackberry Lychee", "priceCents": 700, "look": { "top": "#B07AB8", "bottom": "#6E3A7E", "lid": "flat", "slices": "#F4F0E6" } },
-        { "id": "dragonfruit", "name": "Dragonfruit", "priceCents": 700, "look": { "top": "#F27BB4", "bottom": "#D9227A", "lid": "flat", "slices": "#F9F9F3" } },
-        { "id": "kiwi-mint", "name": "Kiwi Mint", "priceCents": 700, "look": { "top": "#CFE27A", "bottom": "#AECC36", "lid": "flat", "slices": "#AECC36" } }
+        { "id": "peach-mango", "name": "Peach Mango", "look": { "top": "#FBC47A", "bottom": "#F67E30", "lid": "flat", "slices": "#F6B41E" } },
+        { "id": "strawberry-acai", "name": "Strawberry Açaí", "look": { "top": "#F7889F", "bottom": "#EA1E54", "lid": "flat", "slices": "#EA1E54" } },
+        { "id": "blackberry-lychee", "name": "Blackberry Lychee", "look": { "top": "#B07AB8", "bottom": "#6E3A7E", "lid": "flat", "slices": "#F4F0E6" } },
+        { "id": "dragonfruit", "name": "Dragonfruit", "look": { "top": "#F27BB4", "bottom": "#D9227A", "lid": "flat", "slices": "#F9F9F3" } },
+        { "id": "kiwi-mint", "name": "Kiwi Mint", "look": { "top": "#CFE27A", "bottom": "#AECC36", "lid": "flat", "slices": "#AECC36" } }
       ]
     },
     {
@@ -43,8 +40,8 @@
       "heading": "specialty drinks",
       "boba": false,
       "items": [
-        { "id": "horchata", "name": "Horchata", "priceCents": 750, "look": { "top": "#F3EAD8", "bottom": "#E2CDA8", "lid": "flat" } },
-        { "id": "coffee-mocha-latte", "name": "Coffee Mocha Latte", "priceCents": 650, "look": { "top": "#C9A07E", "bottom": "#6B4330", "lid": "dome" } }
+        { "id": "horchata", "name": "Horchata", "look": { "top": "#F3EAD8", "bottom": "#E2CDA8", "lid": "flat" } },
+        { "id": "coffee-mocha-latte", "name": "Coffee Mocha Latte", "look": { "top": "#C9A07E", "bottom": "#6B4330", "lid": "dome" } }
       ]
     }
   ]

@@ -7,7 +7,7 @@ import Fruit, { type FruitName } from "@/components/Fruit";
 import OpenSign from "@/components/OpenSign";
 import { shop } from "@/lib/mio-social";
 import { hoursRows } from "@/lib/time";
-import { findDrink, boba } from "@/lib/store";
+import { findDrink, bobaFlavors } from "@/lib/menu";
 
 // Home: built around their swirl. Scrolling runs around its colors
 // (cream badge → strawberry → mango → teal), the swirl's ribbon carrying each
@@ -23,13 +23,13 @@ const FRUITS: { name: FruitName; label: string }[] = [
   { name: "blueberry", label: "Berry" },
 ];
 
-const drinks = (ids: string[]) => ids.map((id) => findDrink(id)!.drink);
+const drinks = (ids: string[]) => ids.map((id) => findDrink(id)!);
 const FEATURED = [
   ["Smoothies", "smoothies", drinks(["strawberry-banana", "peach", "mixed-berry"])],
   ["Refreshers", "refreshers", drinks(["strawberry-acai", "kiwi-mint", "dragonfruit"])],
 ] as const;
 // The hero's cup: a mango smoothie with mango boba
-const HERO_CUP = { ...findDrink("mango")!.drink.look, boba: boba.flavors[0].color };
+const HERO_CUP = { ...findDrink("mango")!.look, boba: bobaFlavors[0].color };
 
 export default function Home() {
   return (
@@ -54,8 +54,8 @@ export default function Home() {
               {shop.intro}
             </p>
             <div className="rise-in rise-in-4 mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
-              <Link href="/order" className="btn btn-berry">
-                Order ahead
+              <Link href="/menu" className="btn btn-berry">
+                See the menu
               </Link>
               <Link href="/visit" className="btn btn-sticker">
                 Visit us
@@ -95,7 +95,7 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-                <Link href={`/order#${anchor}`} className="link mt-6 self-start">
+                <Link href={`/menu#${anchor}`} className="link mt-6 self-start">
                   See all {title.toLowerCase()}
                 </Link>
               </div>
@@ -114,7 +114,7 @@ export default function Home() {
             {FRUITS.map((f) => (
               <li key={f.name}>
                 <Link
-                  href="/order"
+                  href="/menu"
                   className="group flex flex-col items-center gap-3 rounded-[var(--radius)] p-2 transition-transform hover:-translate-y-1"
                 >
                   <span className="sticker flex aspect-square w-full max-w-[120px] items-center justify-center rounded-full p-[18%] transition-shadow group-hover:shadow-[0_10px_20px_rgba(18,54,54,0.16)]">
@@ -152,7 +152,7 @@ export default function Home() {
             <h2 className="mt-2 text-[clamp(2rem,4.4vw,3.1rem)]">{shop.together}</h2>
             <p className="mx-auto mt-5 max-w-md text-lg md:mx-0">{shop.thanks}</p>
             <Link href="/about" className="btn btn-sticker mt-8">
-              Our story
+              About us
             </Link>
           </div>
         </div>

@@ -78,6 +78,21 @@ export default async function Footer() {
           Follow us on Facebook
         </a>
       </div>
+
+      {/* Google's required notice; it stands in for the floating reCAPTCHA badge */}
+      {process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ? (
+        <p className="mx-auto max-w-6xl px-4 pb-6 text-xs" style={{ color: "rgba(249,249,243,0.7)" }}>
+          Protected by reCAPTCHA. The Google{" "}
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline">
+            Privacy Policy
+          </a>{" "}
+          and{" "}
+          <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" className="underline">
+            Terms of Service
+          </a>{" "}
+          apply.
+        </p>
+      ) : null}
     </footer>
   );
 }

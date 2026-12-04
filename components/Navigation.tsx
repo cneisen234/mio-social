@@ -79,9 +79,9 @@ export default function Navigation({ links }: { links: readonly NavLink[] }) {
         </ul>
 
         <div className="flex items-center gap-2">
-          <Link href="/order" className="btn btn-berry hidden !min-h-[2.75rem] !px-5 md:inline-flex">
-            Order ahead
-          </Link>
+          <a href={shop.mapsHref} target="_blank" rel="noopener noreferrer" className="btn btn-berry hidden !min-h-[2.75rem] !px-5 md:inline-flex">
+            Get directions
+          </a>
           <button
             type="button"
             className="relative flex h-11 w-11 items-center justify-center rounded-full md:hidden"
@@ -132,9 +132,9 @@ export default function Navigation({ links }: { links: readonly NavLink[] }) {
               })}
             </ul>
             <div className="rise-in mt-auto pt-10" style={{ animationDelay: `${links.length * 60}ms` }}>
-              <Link href="/order" onClick={() => setOpen(false)} className="btn btn-berry w-full">
-                Order ahead
-              </Link>
+              <a href={shop.mapsHref} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="btn btn-berry w-full">
+                Get directions
+              </a>
               <p className="mt-5 text-center text-sm" style={{ color: "var(--ink-soft)" }}>
                 {shop.address}, {shop.cityStateZip}
               </p>

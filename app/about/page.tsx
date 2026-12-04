@@ -4,20 +4,20 @@ import Link from "next/link";
 import Swirl from "@/components/Swirl";
 import Cup from "@/components/Cup";
 import { shop, parade } from "@/lib/mio-social";
-import { findDrink } from "@/lib/store";
+import { findDrink } from "@/lib/menu";
 
 export const metadata: Metadata = {
-  title: "Our Story — Mio Social | Mio, Michigan",
+  title: "About Us",
   description: "Mio Social is a smoothie cafe in Mio, Michigan, looking to bring our communities together.",
 };
 
-// Our Story: the "social" in Mio Social. Two cups clinking up top, then the
+// About Us: the "social" in Mio Social. Two cups clinking up top, then the
 // things they've done together with Mio: the Fourth of July float, the pink
 // trailer at local events, and their new home on Miller Road. Only facts from
 // their own posts and Up North Voice (lib/mio-social.ts).
 
-const STRAWBERRY = findDrink("strawberry")!.drink.look;
-const MANGO = findDrink("mango")!.drink.look;
+const STRAWBERRY = findDrink("strawberry")!.look;
+const MANGO = findDrink("mango")!.look;
 
 export default function AboutPage() {
   return (
@@ -26,7 +26,7 @@ export default function AboutPage() {
       <section className="overflow-hidden px-4 pb-14 pt-10 md:pb-20 md:pt-16">
         <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1.2fr_1fr]">
           <div className="text-center md:text-left">
-            <p className="eyebrow rise-in">our story</p>
+            <p className="eyebrow rise-in">about us</p>
             <h1 className="rise-in rise-in-2 mt-3 text-[clamp(3rem,7.6vw,5.6rem)] lowercase">a smoothie cafe in mio</h1>
             <p className="rise-in rise-in-3 mx-auto mt-5 max-w-md text-xl leading-relaxed md:mx-0" style={{ color: "var(--ink-soft)" }}>
               Looking to bring our communities together.
@@ -136,8 +136,8 @@ export default function AboutPage() {
             <Link href="/visit" className="btn btn-berry">
               Visit us
             </Link>
-            <Link href="/order" className="btn btn-sticker">
-              Order ahead
+            <Link href="/menu" className="btn btn-sticker">
+              See the menu
             </Link>
           </div>
         </div>

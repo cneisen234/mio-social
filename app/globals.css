@@ -79,6 +79,11 @@ summary {
   cursor: pointer;
 }
 
+/* The footer carries Google's notice instead of this floating badge */
+.grecaptcha-badge {
+  visibility: hidden;
+}
+
 /* iOS zooms the page when a focused field is under 16px */
 @media (pointer: coarse) {
   input,
@@ -215,34 +220,6 @@ body:has([data-ends="teal"]) footer {
   box-shadow: var(--shadow);
 }
 
-/* Text fields: big, soft and rounded; 16px text so iOS never zooms */
-.field {
-  width: 100%;
-  min-height: 3.1rem;
-  padding: 0.7rem 1rem;
-  border: 2px solid var(--rim);
-  border-radius: var(--radius-field);
-  background: var(--sticker);
-  color: var(--ink);
-  font-size: 1rem;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-.field::placeholder {
-  color: #8A9C9C;
-}
-.field:hover {
-  border-color: #C9D2CB;
-}
-.field:focus {
-  outline: none;
-  border-color: var(--teal);
-  box-shadow: 0 0 0 4px var(--aqua-soft);
-}
-.field[aria-invalid="true"] {
-  border-color: var(--strawberry-deep);
-  box-shadow: 0 0 0 4px var(--strawberry-soft);
-}
-
 /* A row that scrolls sideways without showing a scrollbar */
 .no-scrollbar {
   scrollbar-width: none;
@@ -287,46 +264,6 @@ body:has([data-ends="teal"]) footer {
   animation-delay: 0.24s;
 }
 } /* end @layer components */
-
-/* ---- Store popups ---- */
-.sheet-scrim {
-  background: rgba(18, 54, 54, 0.45);
-  animation: scrim-in 0.2s ease both;
-}
-.sheet-up {
-  animation: sheet-up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-.sheet-side {
-  animation: sheet-side 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-@keyframes scrim-in {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes sheet-up {
-  from {
-    transform: translateY(40px);
-    opacity: 0;
-  }
-}
-@keyframes sheet-side {
-  from {
-    transform: translateX(48px);
-    opacity: 0;
-  }
-}
-
-/* The toast that confirms something went into the bag */
-.toast-in {
-  animation: toast-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-@keyframes toast-in {
-  from {
-    transform: translateY(16px);
-    opacity: 0;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   *,

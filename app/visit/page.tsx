@@ -6,13 +6,13 @@ import OpenSign, { HoursTable } from "@/components/OpenSign";
 import { shop } from "@/lib/mio-social";
 
 export const metadata: Metadata = {
-  title: "Visit — Mio Social | 339 E Miller Rd, Mio, Michigan",
+  title: "Visit",
   description: "Find Mio Social at 339 E Miller Rd in Mio, Michigan: hours, directions and where to find the pink trailer.",
 };
 
 // Visit: their easel sign out front, then the hours and a map, then the pink
-// trailer and how to reach them. No phone or email until the owners give the
-// real ones (Chris, 2026-11-19); Facebook is the way to message them.
+// trailer and how to reach them. No phone until the owners give the real one
+// (Chris, 2026-11-19).
 
 export default function VisitPage() {
   return (
@@ -32,8 +32,8 @@ export default function VisitPage() {
               <a href={shop.mapsHref} target="_blank" rel="noopener noreferrer" className="btn btn-berry">
                 Get directions
               </a>
-              <Link href="/order" className="btn btn-sticker">
-                Order ahead
+              <Link href="/menu" className="btn btn-sticker">
+                See the menu
               </Link>
             </div>
           </div>
@@ -88,7 +88,12 @@ export default function VisitPage() {
             <p className="eyebrow">at local events</p>
             <h2 className="mt-2 text-[clamp(2.2rem,5vw,3.4rem)] lowercase">catch the trailer</h2>
             <p className="mx-auto mt-4 max-w-md text-lg md:mx-0">{shop.trailer}</p>
-            <p className="mx-auto mt-6 max-w-md text-lg font-bold md:mx-0">Questions? Message us on Facebook.</p>
+            <p className="mx-auto mt-6 max-w-md text-lg font-bold md:mx-0">Questions? Email us or message us on Facebook.</p>
+            <p className="mt-2 text-lg">
+              <a href={shop.email.href} className="link">
+                {shop.email.display}
+              </a>
+            </p>
             <a href={shop.facebook} target="_blank" rel="noopener noreferrer" className="btn btn-sticker mt-4">
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
                 <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z" />

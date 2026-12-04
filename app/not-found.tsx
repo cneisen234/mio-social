@@ -3,7 +3,8 @@ import Link from "next/link";
 import Cup from "@/components/Cup";
 
 export const metadata: Metadata = {
-  title: "Page not found — Mio Social",
+  title: "Page not found",
+  description: "That page isn’t here. See the Mio Social menu, or head back home.",
 };
 
 // 404: an empty Mio Social cup, tipped on its side.
@@ -27,7 +28,7 @@ export default function NotFound() {
           <Link href="/" className="btn btn-berry">
             Back home
           </Link>
-          <Link href="/order" className="btn btn-sticker">
+          <Link href="/menu" className="btn btn-sticker">
             See the menu
           </Link>
         </div>
