@@ -45,7 +45,7 @@ export default function Home() {
         />
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1.05fr_1fr] md:gap-6">
           <div className="text-center md:text-left">
-            <p className="eyebrow rise-in">{shop.town}</p>
+            <p className="eyebrow rise-in" style={{ color: "var(--strawberry-ink)" }}>{shop.town}</p>
             <h1 className="rise-in rise-in-2 mt-3 text-[clamp(3.1rem,8.6vw,6.2rem)] lowercase">
               smoothies <span style={{ color: "var(--strawberry)" }}>&amp;</span>
               <br />
@@ -81,7 +81,7 @@ export default function Home() {
       <Swirl top="var(--badge)" bottom="var(--strawberry)" />
 
       {/* ---------------- THE MENU, IN TWO ---------------- */}
-      <section className="band" style={{ background: "var(--strawberry)" }}>
+      <section className="band band-dark" style={{ background: "var(--strawberry)" }}>
         <div className="mx-auto max-w-6xl">
           <h2 className="text-center text-[clamp(2.2rem,5vw,3.4rem)] lowercase text-white">fresh blended smoothies &amp; refreshers</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -136,7 +136,7 @@ export default function Home() {
       <Swirl top="var(--badge)" bottom="var(--mango)" />
 
       {/* ---------------- BRING PEOPLE TOGETHER ---------------- */}
-      <section className="band" style={{ background: "var(--mango)" }}>
+      <section className="band band-mango" style={{ background: "var(--mango)" }}>
         <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 md:gap-14">
           <figure className="relative md:-rotate-1">
             <div className="relative aspect-[1100/709] overflow-hidden rounded-[var(--radius)] border-[8px] border-white shadow-[0_14px_30px_rgba(18,54,54,0.22)]">
@@ -166,10 +166,10 @@ export default function Home() {
       <Swirl top="var(--mango)" bottom="var(--teal-deep)" flip />
 
       {/* ---------------- VISIT ---------------- */}
-      <section className="band" style={{ background: "var(--teal-deep)", color: "var(--bone)" }}>
+      <section className="band band-dark" style={{ background: "var(--teal-deep)", color: "var(--bone)" }}>
         <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 md:gap-14">
           <div className="text-center md:text-left">
-            <p className="eyebrow" style={{ color: "var(--mango)" }}>
+            <p className="eyebrow" style={{ color: "var(--mango-light)" }}>
               come see us
             </p>
             <h2 className="mt-2 text-[clamp(2.2rem,5vw,3.4rem)] lowercase">339 e miller rd</h2>

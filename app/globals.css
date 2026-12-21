@@ -23,6 +23,7 @@
   --peel: #F67E30;              /* the orange band */
   --mango: #F6B41E;             /* the mango-yellow band */
   --mango-soft: #FDF0CF;
+  --mango-light: #FBE0A0;       /* mango, lightened for small text on --teal-deep (4.5:1; --mango is 3.2:1) */
   --kiwi: #AECC36;              /* the kiwi slice */
   --leaf: #4E9A48;              /* the tropical leaves */
   --blueberry: #3660A2;         /* the blueberries */
@@ -92,6 +93,44 @@ summary {
     font-size: 16px !important;
   }
 }
+
+/* ---- Keyboard focus (WCAG 2.4.7): a visible branded ring on EVERY focusable
+   element, not just .btn. Teal holds ≥3:1 on the light page and the dark footer;
+   the ring's offset draws it on the page behind the control. ---- */
+a[href]:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+/* The ring sits on the band behind the control, where teal disappears: cream on
+   the strawberry and dark-teal bands, ink on the mango band (each 3:1 or more). */
+.band-dark :is(a[href], button):focus-visible { outline-color: var(--bone); }
+.band-mango :is(a[href], button):focus-visible { outline-color: var(--ink); }
+/* …except inside the white sticker cards on a band, which keep the teal ring */
+:is(.band-dark, .band-mango) .sticker :is(a[href], button):focus-visible { outline-color: var(--teal); }
+
+/* Skip link: the first focusable element, hidden until focused (WCAG 2.4.1). */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 0;
+  z-index: 60;
+  transform: translateY(-120%);
+  padding: 0.7rem 1.2rem;
+  border-radius: 0 0 16px 16px;
+  font-family: var(--font-sniglet), ui-rounded, sans-serif;
+  background: var(--ink);
+  color: var(--bone);
+  box-shadow: var(--shadow-button);
+  transition: transform 0.2s ease;
+}
+.skip-link:focus { transform: translateY(0); }
+main:focus { outline: none; } /* no box when the skip link lands focus on <main> */
 
 @layer base {
   html {
@@ -181,13 +220,13 @@ body:has([data-ends="teal"]) footer {
 .btn-berry {
   color: #fff;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%),
-    var(--strawberry-deep);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 40%),
+    var(--strawberry-deep); /* the shine stops above the letters, so white text keeps 4.5:1 */
   box-shadow: var(--shadow-button), inset 0 -3px 0 rgba(0, 0, 0, 0.12);
 }
 .btn-berry:hover {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 40%),
     #C8173D;
 }
 

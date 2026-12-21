@@ -44,7 +44,7 @@ export default function VisitPage() {
       <Swirl top="var(--badge)" bottom="var(--strawberry)" />
 
       {/* ---------------- HOURS + MAP ---------------- */}
-      <section className="band" style={{ background: "var(--strawberry)" }}>
+      <section className="band band-dark" style={{ background: "var(--strawberry)" }}>
         <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-[1fr_1.25fr]">
           <div className="sticker p-5 sm:p-7">
             <h2 className="text-[2rem] lowercase">hours</h2>

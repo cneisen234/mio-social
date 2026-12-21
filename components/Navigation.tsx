@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Badge } from "./Logo";
+import { useDialog } from "./use-dialog";
 import { shop } from "@/lib/mio-social";
 
 type NavLink = { href: string; label: string };
@@ -20,18 +21,11 @@ export default function Navigation({ links }: { links: readonly NavLink[] }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock the page behind the phone menu; Escape closes it.
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
+  // Phone menu: focus trap, Escape to close, focus return to the hamburger,
+  // body-scroll lock.
+  const menuRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  useDialog(open, () => setOpen(false), menuRef, toggleRef);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
@@ -88,6 +82,7 @@ export default function Navigation({ links }: { links: readonly NavLink[] }) {
             style={{ background: open ? "var(--ink)" : "var(--sticker)", boxShadow: "var(--shadow-button)" }}
             aria-expanded={open}
             aria-controls="phone-menu"
+              ref={toggleRef}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
           >
@@ -111,7 +106,7 @@ export default function Navigation({ links }: { links: readonly NavLink[] }) {
 
       {/* Phone menu */}
       {open ? (
-        <div id="phone-menu" className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto md:hidden" style={{ background: "var(--badge)" }}>
+        <div id="phone-menu" ref={menuRef} role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto md:hidden" style={{ background: "var(--badge)" }}>
           <div className="flex min-h-full flex-col px-6 pb-8 pt-6">
             <ul className="flex flex-col gap-1">
               {links.map((l, i) => {

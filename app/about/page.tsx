@@ -36,7 +36,7 @@ export default function AboutPage() {
       <Swirl top="var(--badge)" bottom="var(--teal-deep)" />
 
       {/* ---------------- THE FLOAT ---------------- */}
-      <section className="band" style={{ background: "var(--teal-deep)", color: "var(--bone)" }}>
+      <section className="band band-dark" style={{ background: "var(--teal-deep)", color: "var(--bone)" }}>
         <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 md:gap-14">
           <figure className="md:order-2 md:rotate-1">
             <div className="relative aspect-[1100/709] overflow-hidden rounded-[var(--radius)] border-[8px] border-white shadow-[0_14px_30px_rgba(0,0,0,0.25)]">
@@ -50,7 +50,7 @@ export default function AboutPage() {
             </div>
           </figure>
           <div>
-            <p className="eyebrow" style={{ color: "var(--mango)" }}>
+            <p className="eyebrow" style={{ color: "var(--mango-light)" }}>
               fourth of july in mio
             </p>
             <h2 className="mt-2 text-[clamp(2.2rem,5vw,3.4rem)] lowercase">we built a float</h2>
@@ -58,7 +58,7 @@ export default function AboutPage() {
             <ul className="mt-6 max-w-lg">
               {parade.facts.map(([label, value]) => (
                 <li key={label} className="flex gap-4 border-t py-3" style={{ borderColor: "rgba(249,249,243,0.2)" }}>
-                  <span className="w-24 shrink-0 font-[family-name:var(--font-sniglet)] text-lg" style={{ color: "var(--mango)" }}>
+                  <span className="w-24 shrink-0 font-[family-name:var(--font-sniglet)] text-lg" style={{ color: "var(--mango-light)" }}>
                     {label}
                   </span>
                   <span>{value}</span>
@@ -72,7 +72,7 @@ export default function AboutPage() {
       <Swirl top="var(--teal-deep)" bottom="var(--mango)" flip />
 
       {/* ---------------- THE PINK TRAILER ---------------- */}
-      <section className="band" style={{ background: "var(--mango)" }}>
+      <section className="band band-mango" style={{ background: "var(--mango)" }}>
         <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 md:gap-14">
           <figure className="md:-rotate-1">
             <div className="relative aspect-[1600/1377] overflow-hidden rounded-[var(--radius)] border-[8px] border-white shadow-[0_14px_30px_rgba(18,54,54,0.22)]">

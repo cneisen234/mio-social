@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function MenuPage() {
   return (
     <>
-      <section className="relative z-10 flow-root px-4 pt-10 text-center md:pt-14" style={{ background: "var(--strawberry)", color: "#fff" }}>
+      <section className="relative z-10 flow-root px-4 pt-10 text-center md:pt-14" style={{ background: "var(--strawberry-deep)", color: "#fff" }}>
         <div className="mx-auto max-w-3xl">
           <p className="eyebrow rise-in" style={{ color: "#fff" }}>
             fresh · delicious · made to order
@@ -22,13 +22,13 @@ export default function MenuPage() {
           <p className="rise-in rise-in-2 mx-auto mt-4 max-w-xl text-lg">
             Stop by {shop.address} in Mio to order.
           </p>
-          <OpenChip className="rise-in rise-in-3 mt-5 rounded-full bg-white/15 px-4 py-2" />
+          <OpenChip className="rise-in rise-in-3 mt-5 rounded-full bg-white/10 px-4 py-2" />
         </div>
         {/* their astronauts, hanging over the swirl (by the swirl’s own height) */}
         <Poster preload sizes="(min-width: 800px) 760px, 100vw" className="mx-auto -mb-[max(88px,9.17vw)] mt-7 max-w-[760px] -rotate-1 md:mt-9" />
       </section>
       <div className="pb-16">
-        <Swirl top="var(--strawberry)" bottom="var(--badge)" />
+        <Swirl top="var(--strawberry-deep)" bottom="var(--badge)" />
       </div>
       <DrinkMenu />
     </>
