@@ -1,8 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* ---- Mio Social brand tokens ----
-     Every color is measured off their logo badge (the "mio social smoothie" swirl
+  /* Every color is measured off their logo badge (the "mio social smoothie" swirl
      on their cups), the most common exact pixel in each part of the swirl.
      Strawberry leads; teal is the one sparing pop; the other fruit colors live
      only in the swirl, the drawn cups and the fruit. */
@@ -10,6 +9,7 @@
   /* Strawberry: the big pink-red sweep on the left of the swirl. The lead. */
   --strawberry: #EA1E54;
   --strawberry-deep: #D91942;   /* the swirl's shaded pink: buttons (white text 5.0:1) */
+  --strawberry-press: #C8173D;  /* a strawberry button under the cursor */
   --strawberry-ink: #B8163A;    /* text on --strawberry-soft (5.4:1) */
   --strawberry-soft: #FDE3E8;   /* pale wash of the strawberry */
 
@@ -27,6 +27,30 @@
   --kiwi: #AECC36;              /* the kiwi slice */
   --leaf: #4E9A48;              /* the tropical leaves */
   --blueberry: #3660A2;         /* the blueberries */
+
+  /* The menu's cards for the short sections */
+  --mango-field: color-mix(in srgb, var(--mango) 30%, var(--sticker));
+  --peel-field: color-mix(in srgb, var(--peel) 26%, var(--sticker));
+  --kiwi-field: color-mix(in srgb, var(--kiwi) 36%, var(--sticker));
+  --aqua-field: color-mix(in srgb, var(--aqua) 28%, var(--sticker));
+
+  /* Only in the drawings: the fruit, the easel, the scoop, the cups */
+  --strawberry-seed: #FDE3A0;
+  --banana: #F7D04A;
+  --banana-stem: #5A3A2A;
+  --kiwi-skin: #8A6A3A;
+  --kiwi-light: #C9DE6A;
+  --kiwi-heart: #F4F6DC;
+  --kiwi-seed: #1E2416;
+  --blueberry-deep: #233F75;
+  --wood: #D8B07A;
+  --wood-dark: #C49560;
+  --powder: #F3EAD8;
+  --powder-edge: #E2CDA8;
+  --cup-line: rgba(18, 54, 54, 0.28);
+  --cup-shade: rgba(18, 54, 54, 0.07);
+  --pearl-shade: rgba(18, 54, 54, 0.14);
+  --marker-smudge: rgba(18, 54, 54, 0.06);
 
   /* Neutrals */
   --badge: #F9F9F3;             /* the badge's cream-white circle: page background */
@@ -56,6 +80,12 @@
   --radius-button: 9999px;
   --shadow: 0 6px 14px rgba(18, 54, 54, 0.10);
   --shadow-button: 0 4px 8px rgba(18, 54, 54, 0.22);
+  --shadow-lifted: 0 10px 20px rgba(18, 54, 54, 0.16);
+  --photo-shade: rgba(18, 54, 54, 0.18);
+  --shadow-line: 0 1px 0 var(--rim);
+  --shadow-seam: 1px 0 0 var(--sticker);   /* closes the hairline between two labels */
+  --drop-badge: 0 18px 30px rgba(18, 54, 54, 0.18);
+  --drop-cup: 0 10px 14px rgba(18, 54, 54, 0.2);
   --brand-soft: var(--strawberry-soft);
   --brand-soft-foreground: var(--strawberry-ink);
 }
@@ -63,11 +93,29 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  /* next/font variables, wired up in app/layout.tsx */
+  --color-badge: var(--badge);
+  --color-sticker: var(--sticker);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rim: var(--rim);
+  --color-bone: var(--bone);
+  --color-strawberry: var(--strawberry);
+  --color-strawberry-deep: var(--strawberry-deep);
+  --color-strawberry-ink: var(--strawberry-ink);
+  --color-strawberry-soft: var(--strawberry-soft);
+  --color-teal-deep: var(--teal-deep);
+  --color-aqua-soft: var(--aqua-soft);
+  --color-mango: var(--mango);
+  --color-mango-light: var(--mango-light);
+  --color-kiwi: var(--kiwi);
+  --color-mango-field: var(--mango-field);
+  --color-peel-field: var(--peel-field);
+  --color-kiwi-field: var(--kiwi-field);
+  --color-aqua-field: var(--aqua-field);
   --font-display: var(--font-nunito);     /* the logo's letters: headlines */
   --font-heading: var(--font-sniglet);    /* bubbly rounded: titles, buttons, labels */
   --font-body: var(--font-nunito-sans);   /* body text */
-  --font-hand: var(--font-gochi);         /* marker lettering, like their easel board */
+  --font-hand: var(--font-gochi), "Comic Sans MS", cursive;         /* marker lettering, like their easel board */
 }
 
 /* Tailwind v4 drops the pointer cursor; put it back on everything clickable */
@@ -90,13 +138,11 @@ summary {
   input,
   select,
   textarea {
-    font-size: 16px !important;
+    font-size: 16px;
   }
 }
 
-/* ---- Keyboard focus (WCAG 2.4.7): a visible branded ring on EVERY focusable
-   element, not just .btn. Teal holds ≥3:1 on the light page and the dark footer;
-   the ring's offset draws it on the page behind the control. ---- */
+/* The focus ring stands on the page behind the control. Teal holds 3:1 on the light page and the dark footer. */
 a[href]:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -107,14 +153,12 @@ summary:focus-visible,
   outline: 3px solid var(--teal);
   outline-offset: 3px;
 }
-/* The ring sits on the band behind the control, where teal disappears: cream on
-   the strawberry and dark-teal bands, ink on the mango band (each 3:1 or more). */
+/* Teal disappears on the bands: cream on strawberry and dark teal, ink on mango (each 3:1 or more). */
 .band-dark :is(a[href], button):focus-visible { outline-color: var(--bone); }
 .band-mango :is(a[href], button):focus-visible { outline-color: var(--ink); }
-/* …except inside the white sticker cards on a band, which keep the teal ring */
+/* The white cards on a band keep the teal ring */
 :is(.band-dark, .band-mango) .sticker :is(a[href], button):focus-visible { outline-color: var(--teal); }
 
-/* Skip link: the first focusable element, hidden until focused (WCAG 2.4.1). */
 .skip-link {
   position: fixed;
   left: 1rem;
@@ -130,7 +174,7 @@ summary:focus-visible,
   transition: transform 0.2s ease;
 }
 .skip-link:focus { transform: translateY(0); }
-main:focus { outline: none; } /* no box when the skip link lands focus on <main> */
+main:focus { outline: none; }
 
 @layer base {
   html {
@@ -160,15 +204,7 @@ main:focus { outline: none; } /* no box when the skip link lands focus on <main>
   }
 }
 
-.font-hand {
-  font-family: var(--font-gochi), "Comic Sans MS", cursive;
-  font-weight: 400;
-}
-
-/* Shared component classes live in the components layer, so Tailwind
-   utilities (hidden, md:inline-flex, padding overrides) always win over them. */
 @layer components {
-/* Small label above a heading */
 .eyebrow {
   font-family: var(--font-sniglet), ui-rounded, sans-serif;
   font-weight: 400;
@@ -187,12 +223,19 @@ main:focus { outline: none; } /* no box when the skip link lands focus on <main>
   }
 }
 
+.band-dark {
+  --photo-shade: rgba(0, 0, 0, 0.25);
+}
+.band-mango {
+  --photo-shade: rgba(18, 54, 54, 0.22);
+}
+
 /* A page that ends on the dark teal band: the footer's swirl starts in teal */
 body:has([data-ends="teal"]) footer {
   --footer-swirl: var(--teal-deep);
 }
 
-/* ---- Buttons: glossy pills, like the shiny drips in the logo ---- */
+/* Buttons: glossy pills, like the shiny drips in the logo */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -211,14 +254,13 @@ body:has([data-ends="teal"]) footer {
 .btn:active {
   transform: translateY(1px);
 }
-.btn:focus-visible {
-  outline: 3px solid var(--teal);
-  outline-offset: 3px;
+.btn-compact {
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
 }
 
-/* Strawberry, with a glossy highlight along the top */
 .btn-berry {
-  color: #fff;
+  color: var(--sticker);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 40%),
     var(--strawberry-deep); /* the shine stops above the letters, so white text keeps 4.5:1 */
@@ -227,10 +269,9 @@ body:has([data-ends="teal"]) footer {
 .btn-berry:hover {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 40%),
-    #C8173D;
+    var(--strawberry-press);
 }
 
-/* White sticker button with an ink edge */
 .btn-sticker {
   color: var(--ink);
   background: var(--sticker);
@@ -249,17 +290,50 @@ body:has([data-ends="teal"]) footer {
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 .btn-cream:hover {
-  background: #fff;
+  background: var(--sticker);
 }
 
-/* ---- Cards: white stickers with a soft shadow, like the cup stickers ---- */
-.sticker {
+/* Cards: white stickers with a soft shadow, like the ones on their cups */
+.sticker,
+.fruit-sticker {
   background: var(--sticker);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
 
-/* Text link in the brand's dark teal */
+.fruit-sticker {
+  border-radius: 9999px;
+}
+
+/* Their photos and their astronauts: a white frame */
+.photo-frame,
+.poster-frame {
+  overflow: hidden;
+  border: 8px solid var(--sticker);
+  border-radius: var(--radius);
+}
+.photo-frame {
+  box-shadow: 0 14px 30px var(--photo-shade);
+}
+.poster-frame {
+  box-shadow: 0 18px 36px rgba(18, 54, 54, 0.26);
+}
+@media (width < 48rem) {
+  .poster-frame {
+    border-width: 6px;
+  }
+}
+
+/* The swirl's four bands, as a short line */
+.swirl-line {
+  background: linear-gradient(90deg, var(--strawberry) 0 25%, var(--peel) 25% 50%, var(--mango) 50% 75%, var(--teal) 75%);
+}
+
+/* A pale wash of the swirl's colors, behind the badge */
+.wash {
+  background: radial-gradient(circle at 40% 40%, var(--strawberry-soft), var(--mango-soft) 45%, var(--aqua-soft) 70%, transparent 72%);
+}
+
 .link {
   color: var(--teal-deep);
   font-weight: 700;
@@ -271,7 +345,6 @@ body:has([data-ends="teal"]) footer {
   color: var(--strawberry-deep);
 }
 
-/* Entrance: content rises in once on load */
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -294,7 +367,7 @@ body:has([data-ends="teal"]) footer {
 .rise-in-4 {
   animation-delay: 0.24s;
 }
-} /* end @layer components */
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,

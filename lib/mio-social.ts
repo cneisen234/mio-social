@@ -1,15 +1,9 @@
-// Mio Social: the one place every business fact lives.
-//
-// The site started as a demo and is going live (Chris, 2026-12-04). Facts come only from
-// the business's own posts, its trailer banner and chalkboard, Up North Voice,
-// or Kindling (Chris) directly; each one says where it came from. Anything that
-// isn't confirmed is marked `placeholder: true` here only. Nothing on a page
-// ever says it's a placeholder.
+// Every fact about the shop, each with where it came from.
 
-// The live address. The sitemap, robots.txt and share links all read it from here.
+/** The live address: the sitemap, robots.txt and share links read it from here. */
 export const siteUrl = "https://www.miosocialmi.com";
 
-export const TIME_ZONE = "America/Detroit"; // Mio, Michigan (Eastern time)
+export const TIME_ZONE = "America/Detroit";
 
 export const shop = {
   name: "Mio Social",
@@ -27,10 +21,8 @@ export const shop = {
   address: "339 E Miller Rd",
   cityStateZip: "Mio, MI 48647",
   town: "Mio, Michigan",
-  // MAP: should lead with "Mio Social" so the pin shows their name, but their
-  // Google listing still has the old address (56 Richard St, checked
-  // 2026-12-04), so a name search pins the wrong spot. Add the name once they
-  // update the listing to 339 E Miller Rd.
+  // Without the shop's name on purpose: their Google listing still has the old address (56 Richard St, checked
+  // 2026-12-04), so a search by name pins the wrong spot. Add the name once the listing is updated.
   mapsHref: "https://www.google.com/maps/search/?api=1&query=339+E+Miller+Rd,+Mio,+MI+48647",
   mapsEmbed: "https://www.google.com/maps?q=339+E+Miller+Rd,+Mio,+MI+48647&output=embed",
 
@@ -44,15 +36,13 @@ export const shop = {
 
   facebook: "https://www.facebook.com/profile.php?id=61584643486684",
 
-  // Not real, and not shown anywhere.
-  phone: { display: "(989) 555-0123", href: "tel:+19895550123", placeholder: true },
-  // From Chris, 2026-12-04. CHECK: Gmail addresses can't contain a dash.
-  email: { display: "mio-social.mi@gmail.com", href: "mailto:mio-social.mi@gmail.com" },
+  // From Chris, 2026-12-29
+  email: { display: "mio.social.mi@gmail.com", href: "mailto:mio.social.mi@gmail.com" },
 } as const;
 
 // The Fourth of July float. Source: Up North Voice, "Liberty Bell, Eagle made for
-// memorable parade," Sept 3, 2026 (upnorthvoice.com). Owner names left out on
-// purpose (Chris, 2026-11-19).
+// memorable parade," Sept 3, 2026 (upnorthvoice.com). No owner names
+// (Chris, 2026-11-19).
 export const parade = {
   intro: "Built by hand for the parade down Morenci Avenue, to mark our nation’s 250 years of freedom.",
   facts: [
@@ -62,12 +52,11 @@ export const parade = {
   ],
 } as const;
 
-// Winter hours, from Chris (2026-12-04). Closed Saturday and Sunday is his assumption.
-// 0 = Sunday … 6 = Saturday, decimal hours in Mio's time, null = closed.
+/** From one decimal hour to another, on Mio's clock. `null`: closed. */
 export type DayHours = { open: number; close: number } | null;
-export type WeekHours = readonly DayHours[];
 
-export const hours: WeekHours = [
+// Winter hours, from Chris (2026-12-04). Closed Saturday and Sunday is his assumption.
+export const hours: readonly DayHours[] = [
   null, // Sun
   { open: 11, close: 18 }, // Mon
   { open: 11, close: 18 }, // Tue
@@ -77,7 +66,7 @@ export const hours: WeekHours = [
   null, // Sat
 ];
 
-// The header and footer links (docs/site-conventions.md §4: up to 6 plain links).
+/** The header and footer links. */
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/menu", label: "Menu" },

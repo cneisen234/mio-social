@@ -3,11 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { shop } from "@/lib/mio-social";
+import { Button } from "./Button";
 import { Badge } from "./Logo";
 import { useDialog } from "./use-dialog";
-import { shop } from "@/lib/mio-social";
 
 type NavLink = { href: string; label: string };
+
+/** Past this the header gets its ground. */
+const SCROLLED_PX = 8;
 
 export default function Navigation({ links }: { links: readonly NavLink[] }) {
   const pathname = usePathname();
@@ -15,14 +19,12 @@ export default function Navigation({ links }: { links: readonly NavLink[] }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > SCROLLED_PX);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Phone menu: focus trap, Escape to close, focus return to the hamburger,
-  // body-scroll lock.
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   useDialog(open, () => setOpen(false), menuRef, toggleRef);
@@ -30,19 +32,11 @@ export default function Navigation({ links }: { links: readonly NavLink[] }) {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header
-      className="sticky top-0 z-50 transition-[background-color,box-shadow] duration-200"
-      style={{
-        backgroundColor: scrolled || open ? "rgba(249,249,243,0.92)" : "rgba(249,249,243,0)",
-        backdropFilter: scrolled ? "blur(10px)" : undefined,
-        WebkitBackdropFilter: scrolled ? "blur(10px)" : undefined,
-        boxShadow: scrolled ? "0 1px 0 var(--rim)" : "none",
-      }}
-    >
+    <header className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-200 ${scrolled || open ? "bg-badge/92" : "bg-badge/0"} ${scrolled ? "shadow-(--shadow-line) backdrop-blur-[10px]" : ""}`}>
       <nav className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-4 px-4" aria-label="Main">
         <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
           <Badge size={52} preload className="h-[52px] w-[52px] drop-shadow-sm" />
-          <span className="whitespace-nowrap font-[family-name:var(--font-nunito)] text-[1.45rem] font-black lowercase leading-none tracking-tight">
+          <span className="whitespace-nowrap font-display text-[1.45rem] font-black lowercase leading-none tracking-tight">
             mio social
           </span>
         </Link>
@@ -55,17 +49,10 @@ export default function Navigation({ links }: { links: readonly NavLink[] }) {
                 <Link
                   href={l.href}
                   aria-current={active ? "page" : undefined}
-                  className="relative block rounded-full px-4 py-2 font-[family-name:var(--font-sniglet)] text-[1.08rem] transition-colors hover:text-[var(--strawberry-deep)]"
+                  className="relative block rounded-full px-4 py-2 font-heading text-[1.08rem] transition-colors hover:text-strawberry-deep"
                 >
                   {l.label}
-                  {/* the swirl's four bands, as a little ribbon under the current page */}
-                  {active ? (
-                    <span
-                      className="absolute bottom-0 left-1/2 h-[5px] w-7 -translate-x-1/2 rounded-full"
-                      style={{ background: "linear-gradient(90deg, var(--strawberry) 0 25%, var(--peel) 25% 50%, var(--mango) 50% 75%, var(--teal) 75%)" }}
-                      aria-hidden="true"
-                    />
-                  ) : null}
+                  {active && <span className="swirl-line absolute bottom-0 left-1/2 h-[5px] w-7 -translate-x-1/2 rounded-full" aria-hidden="true" />}
                 </Link>
               </li>
             );
@@ -73,16 +60,17 @@ export default function Navigation({ links }: { links: readonly NavLink[] }) {
         </ul>
 
         <div className="flex items-center gap-2">
-          <a href={shop.mapsHref} target="_blank" rel="noopener noreferrer" className="btn btn-berry hidden !min-h-[2.75rem] !px-5 md:inline-flex">
-            Get directions
-          </a>
+          <div className="hidden md:flex">
+            <Button compact href={shop.mapsHref}>
+              Get directions
+            </Button>
+          </div>
           <button
+            ref={toggleRef}
             type="button"
-            className="relative flex h-11 w-11 items-center justify-center rounded-full md:hidden"
-            style={{ background: open ? "var(--ink)" : "var(--sticker)", boxShadow: "var(--shadow-button)" }}
+            className="relative flex h-11 w-11 items-center justify-center rounded-full bg-sticker shadow-(--shadow-button) aria-expanded:bg-ink md:hidden"
             aria-expanded={open}
             aria-controls="phone-menu"
-              ref={toggleRef}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
           >
@@ -90,9 +78,8 @@ export default function Navigation({ links }: { links: readonly NavLink[] }) {
               {[0, 1, 2].map((i) => (
                 <span
                   key={i}
-                  className="absolute left-0 h-[2.5px] w-5 rounded-full transition-all duration-200"
+                  className={`absolute left-0 h-[2.5px] w-5 rounded-full transition-all duration-200 ${open ? "bg-bone" : "bg-ink"}`}
                   style={{
-                    background: open ? "var(--bone)" : "var(--ink)",
                     top: open ? 7 : i * 7,
                     opacity: open && i === 1 ? 0 : 1,
                     transform: open ? `rotate(${i === 0 ? 45 : i === 2 ? -45 : 0}deg)` : "none",
@@ -104,9 +91,8 @@ export default function Navigation({ links }: { links: readonly NavLink[] }) {
         </div>
       </nav>
 
-      {/* Phone menu */}
-      {open ? (
-        <div id="phone-menu" ref={menuRef} role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto md:hidden" style={{ background: "var(--badge)" }}>
+      {open && (
+        <div id="phone-menu" ref={menuRef} role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto bg-badge md:hidden">
           <div className="flex min-h-full flex-col px-6 pb-8 pt-6">
             <ul className="flex flex-col gap-1">
               {links.map((l, i) => {
@@ -117,8 +103,7 @@ export default function Navigation({ links }: { links: readonly NavLink[] }) {
                       href={l.href}
                       onClick={() => setOpen(false)}
                       aria-current={active ? "page" : undefined}
-                      className="flex items-center gap-3 py-3 font-[family-name:var(--font-nunito)] text-[2.1rem] font-black lowercase leading-none"
-                      style={{ color: active ? "var(--strawberry-deep)" : "var(--ink)" }}
+                      className="flex items-center gap-3 py-3 font-display text-[2.1rem] font-black lowercase leading-none text-ink aria-[current=page]:text-strawberry-deep"
                     >
                       {l.label}
                     </Link>
@@ -127,16 +112,16 @@ export default function Navigation({ links }: { links: readonly NavLink[] }) {
               })}
             </ul>
             <div className="rise-in mt-auto pt-10" style={{ animationDelay: `${links.length * 60}ms` }}>
-              <a href={shop.mapsHref} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="btn btn-berry w-full">
+              <Button wide href={shop.mapsHref} onClick={() => setOpen(false)}>
                 Get directions
-              </a>
-              <p className="mt-5 text-center text-sm" style={{ color: "var(--ink-soft)" }}>
+              </Button>
+              <p className="mt-5 text-center text-sm text-ink-soft">
                 {shop.address}, {shop.cityStateZip}
               </p>
             </div>
           </div>
         </div>
-      ) : null}
+      )}
     </header>
   );
 }

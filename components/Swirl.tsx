@@ -1,15 +1,9 @@
-// The Swirl Ribbon: Mio Social's signature visual, built from the bands of
-// their logo's swirl. Between two sections the swirl's colors (strawberry,
-// orange, mango, teal) sweep across the page as one ribbon that tapers like the
-// tail of the swirl, so each section flows into the next the way the fruit
-// colors twist together in the badge.
-//
-// Drawn on a wide 2400-unit canvas and center-sliced, so the bands keep their
-// shape at any width (never stretched).
+// The ribbon between two sections, from the bands of their logo's swirl. Drawn 2400 wide and cut from the middle, so it
+// keeps its shape at any width.
 
 const BANDS = ["var(--strawberry)", "var(--peel)", "var(--mango)", "var(--teal)"];
 
-// The ribbon's top edge, and how thick it is at each end (left → right taper).
+// The ribbon's top edge, and how thick it is at each end.
 const P = [
   [0, 112],
   [700, 142],
@@ -20,7 +14,7 @@ const THICK_LEFT = 21;
 const THICK_RIGHT = 11;
 const H = 220;
 
-// The control points of boundary j (0 = ribbon top, BANDS.length = ribbon bottom).
+/** The line between two bands: 0 is the ribbon's top, BANDS.length its bottom. */
 function edge(j: number) {
   return P.map(([x, y], i) => {
     const t = i / (P.length - 1);
@@ -39,36 +33,15 @@ const BOTTOM = `M-20 ${H + 20}V${edge(BANDS.length)[0][1]}H0C${pt(edge(BANDS.len
 const BAND_PATHS = BANDS.map((_, j) => `M${forward(edge(j))}L${backward(edge(j + 1))}Z`);
 const SHINE = `M${forward(edge(0.45))}`;
 
-export default function Swirl({
-  top,
-  bottom,
-  flip = false,
-  className = "",
-}: {
-  /** the color of the section above */
-  top: string;
-  /** the color of the section below */
-  bottom: string;
-  flip?: boolean;
-  className?: string;
-}) {
+/** `top` and `bottom`: the colors of the sections above and below it. */
+export default function Swirl({ top, bottom, flip = false }: { top: string; bottom: string; flip?: boolean }) {
   return (
-    // The two section colors sit behind the drawing, so its soft top and bottom
-    // edges blend into them instead of showing a hairline of page background.
-    <div
-      className={`pointer-events-none relative -my-px overflow-x-clip ${className}`}
-      style={{ background: `linear-gradient(${top} 50%, ${bottom} 50%)` }}
-      aria-hidden="true"
-    >
+    // Both colors also stand behind the drawing, or a hairline of the page shows along its edges.
+    <div className="pointer-events-none relative -my-px overflow-x-clip" style={{ background: `linear-gradient(${top} 50%, ${bottom} 50%)` }} aria-hidden="true">
       <svg
         viewBox={`0 0 2400 ${H}`}
         preserveAspectRatio="xMidYMid slice"
-        // Height follows the width (2400 × 220 canvas), so on wide screens the
-        // ribbon is never cropped top or bottom; phones keep a minimum and crop
-        // the sides instead.
         className="block h-[max(88px,9.17vw)] w-full"
-        // the fills run a little past the top and bottom edges to cover the
-        // seam; the wrapper clips anything past the sides
         overflow="visible"
       >
         <g transform={flip ? "translate(2400 0) scale(-1 1)" : undefined}>
@@ -77,11 +50,10 @@ export default function Swirl({
           {BAND_PATHS.map((d, i) => (
             <path key={i} d={d} fill={BANDS[i]} stroke={BANDS[i]} strokeWidth="0.75" />
           ))}
-          {/* the glossy streak the logo's swirl has */}
           <path
             d={SHINE}
             fill="none"
-            stroke="#fff"
+            stroke="var(--sticker)"
             strokeWidth="5"
             strokeLinecap="round"
             opacity="0.45"

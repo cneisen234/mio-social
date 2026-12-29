@@ -1,133 +1,103 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import Swirl from "@/components/Swirl";
+import Band from "@/components/Band";
+import { Actions, Button } from "@/components/Button";
+import Photo from "@/components/Photo";
 import Poster from "@/components/Poster";
-import { shop, parade } from "@/lib/mio-social";
+import Swirl from "@/components/Swirl";
+import Title, { Eyebrow } from "@/components/Title";
+import { parade, shop } from "@/lib/mio-social";
 
 export const metadata: Metadata = {
   title: "About Us",
   description: "Mio Social is a smoothie cafe in Mio, Michigan, looking to bring our communities together.",
 };
 
-// About Us: the "social" in Mio Social. Their astronauts up top, then the
-// things they've done together with Mio: the Fourth of July float, the pink
-// trailer at local events, and their new home on Miller Road. Only facts from
-// their own posts and Up North Voice (lib/mio-social.ts).
-
 export default function AboutPage() {
   return (
     <>
-      {/* ---------------- HERO ---------------- */}
       <section className="overflow-hidden px-4 pb-14 pt-10 md:pb-20 md:pt-16">
         <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1fr_1.1fr]">
           <div className="text-center md:text-left">
-            <p className="eyebrow rise-in">about us</p>
-            <h1 className="rise-in rise-in-2 mt-3 text-[clamp(3rem,7.6vw,5.6rem)] lowercase">a smoothie cafe in mio</h1>
-            <p className="rise-in rise-in-3 mx-auto mt-5 max-w-md text-xl leading-relaxed md:mx-0" style={{ color: "var(--ink-soft)" }}>
-              Looking to bring our communities together.
-            </p>
+            <Eyebrow rise>about us</Eyebrow>
+            <Title as="h1" look="about">
+              a smoothie cafe in mio
+            </Title>
+            <p className="rise-in rise-in-3 mx-auto mt-5 max-w-md text-xl leading-relaxed text-ink-soft md:mx-0">Looking to bring our communities together.</p>
           </div>
-
           <Poster preload sizes="(min-width: 768px) 600px, 100vw" className="rise-in rise-in-3 mx-auto w-full max-w-[600px] rotate-[1.5deg]" />
         </div>
       </section>
 
       <Swirl top="var(--badge)" bottom="var(--teal-deep)" />
 
-      {/* ---------------- THE FLOAT ---------------- */}
-      <section className="band band-dark" style={{ background: "var(--teal-deep)", color: "var(--bone)" }}>
-        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 md:gap-14">
-          <figure className="md:order-2 md:rotate-1">
-            <div className="relative aspect-[1100/709] overflow-hidden rounded-[var(--radius)] border-[8px] border-white shadow-[0_14px_30px_rgba(0,0,0,0.25)]">
-              <Image
-                src="/photos/mio-social-crew.webp"
-                alt="The Mio Social crew with family and friends in front of their Fourth of July float and its Liberty Bell"
-                fill
-                sizes="(min-width: 768px) 560px, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </figure>
-          <div>
-            <p className="eyebrow" style={{ color: "var(--mango-light)" }}>
-              fourth of july in mio
-            </p>
-            <h2 className="mt-2 text-[clamp(2.2rem,5vw,3.4rem)] lowercase">we built a float</h2>
-            <p className="mt-4 max-w-lg text-lg">{parade.intro}</p>
-            <ul className="mt-6 max-w-lg">
-              {parade.facts.map(([label, value]) => (
-                <li key={label} className="flex gap-4 border-t py-3" style={{ borderColor: "rgba(249,249,243,0.2)" }}>
-                  <span className="w-24 shrink-0 font-[family-name:var(--font-sniglet)] text-lg" style={{ color: "var(--mango-light)" }}>
-                    {label}
-                  </span>
-                  <span>{value}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <Band ground="teal" split>
+        <figure className="md:order-2 md:rotate-1">
+          <Photo name="crew" alt="The Mio Social crew with family and friends in front of their Fourth of July float and its Liberty Bell" />
+        </figure>
+        <div>
+          <Eyebrow color="mango">fourth of july in mio</Eyebrow>
+          <Title as="h2" look="section">
+            we built a float
+          </Title>
+          <p className="mt-4 max-w-lg text-lg">{parade.intro}</p>
+          <ul className="mt-6 max-w-lg">
+            {parade.facts.map(([label, value]) => (
+              <li key={label} className="flex gap-4 border-t border-bone/20 py-3">
+                <span className="w-24 shrink-0 font-heading text-lg text-mango-light">{label}</span>
+                <span>{value}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-      </section>
+      </Band>
 
       <Swirl top="var(--teal-deep)" bottom="var(--mango)" flip />
 
-      {/* ---------------- THE PINK TRAILER ---------------- */}
-      <section className="band band-mango" style={{ background: "var(--mango)" }}>
-        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 md:gap-14">
-          <figure className="md:-rotate-1">
-            <div className="relative aspect-[1600/1377] overflow-hidden rounded-[var(--radius)] border-[8px] border-white shadow-[0_14px_30px_rgba(18,54,54,0.22)]">
-              <Image
-                src="/photos/trailer-sky.webp"
-                alt="The hot pink Mio Social trailer parked under a blue sky, with a smoothies flag beside it"
-                fill
-                sizes="(min-width: 768px) 560px, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </figure>
-          <div>
-            <p className="eyebrow" style={{ color: "var(--ink)" }}>
-              on the road
-            </p>
-            <h2 className="mt-2 text-[clamp(2.2rem,5vw,3.4rem)] lowercase">the pink trailer</h2>
-            <p className="mt-4 max-w-lg text-lg">{shop.trailer}</p>
-            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Places the trailer has been">
-              {shop.trailerStops.map((s) => (
-                <li key={s} className="rounded-full bg-white px-4 py-2 font-bold">
-                  {s}
-                </li>
-              ))}
-            </ul>
-            <a href={shop.facebook} target="_blank" rel="noopener noreferrer" className="btn btn-sticker mt-8">
+      <Band ground="mango" split>
+        <figure className="md:-rotate-1">
+          <Photo name="trailerSky" alt="The hot pink Mio Social trailer parked under a blue sky, with a smoothies flag beside it" />
+        </figure>
+        <div>
+          <Eyebrow color="ink">on the road</Eyebrow>
+          <Title as="h2" look="section">
+            the pink trailer
+          </Title>
+          <p className="mt-4 max-w-lg text-lg">{shop.trailer}</p>
+          <ul className="mt-5 mb-8 flex flex-wrap gap-2" aria-label="Places the trailer has been">
+            {shop.trailerStops.map((s) => (
+              <li key={s} className="rounded-full bg-sticker px-4 py-2 font-bold">
+                {s}
+              </li>
+            ))}
+          </ul>
+          <Actions place="left">
+            <Button href={shop.facebook} look="sticker">
               Follow along on Facebook
-            </a>
-          </div>
+            </Button>
+          </Actions>
         </div>
-      </section>
+      </Band>
 
       <Swirl top="var(--mango)" bottom="var(--badge)" />
 
-      {/* ---------------- NEW HOME ---------------- */}
-      <section className="band text-center">
-        <div className="mx-auto max-w-2xl">
-          <p className="eyebrow">our new home</p>
-          <h2 className="mt-2 text-[clamp(2.2rem,5vw,3.4rem)] lowercase">339 e miller rd</h2>
-          <p className="mt-3 text-lg" style={{ color: "var(--ink-soft)" }}>
+      <Band>
+        <div className="mx-auto max-w-2xl text-center">
+          <Eyebrow>our new home</Eyebrow>
+          <Title as="h2" look="section">
+            {shop.address}
+          </Title>
+          <p className="mt-3 text-lg text-ink-soft">
             We’ve moved to {shop.address} in Mio.
           </p>
-          <p className="font-hand mt-8 text-[clamp(1.6rem,4vw,2.2rem)] leading-snug" style={{ color: "var(--strawberry-deep)" }}>
-            {shop.thanks}
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/visit" className="btn btn-berry">
-              Visit us
-            </Link>
-            <Link href="/menu" className="btn btn-sticker">
+          <p className="mt-8 mb-8 font-hand text-[clamp(1.6rem,4vw,2.2rem)] leading-snug text-strawberry-deep">{shop.thanks}</p>
+          <Actions place="middle">
+            <Button href="/visit">Visit us</Button>
+            <Button href="/menu" look="sticker">
               See the menu
-            </Link>
-          </div>
+            </Button>
+          </Actions>
         </div>
-      </section>
+      </Band>
     </>
   );
 }

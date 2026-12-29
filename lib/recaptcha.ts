@@ -1,8 +1,6 @@
 import "server-only";
 
-// Google reCAPTCHA v3, the server half: checks a token from the browser and its
-// score. The browser half loads in app/layout.tsx. Keys live in .env.local.
-// Nothing calls this yet, because the site has no forms.
+// Google reCAPTCHA v3's check on the server. Every site has it (Chris's rules); nothing calls it here, as there are no forms.
 
 export async function verifyRecaptcha(token: string, action: string): Promise<boolean> {
   const secret = process.env.RECAPTCHA_SECRET_KEY;

@@ -1,18 +1,17 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { openStatus, mioNow, to12h, DAY_NAMES, type OpenStatus } from "@/lib/time";
 import { hours } from "@/lib/mio-social";
+import { DAY_NAMES, hoursLabel, mioNow, openStatus, SECOND, WEEK, type OpenStatus } from "@/lib/time";
 
-// Live open/closed, always on Mio's time. The server renders a neutral board
-// and the browser fills it in, so the clock can't cause a hydration mismatch.
+// The server draws a neutral board and the browser reads the clock, so the two never differ.
 
 function subscribe(onChange: () => void) {
-  const id = setInterval(onChange, 30_000);
+  const id = setInterval(onChange, 30 * SECOND);
   return () => clearInterval(id);
 }
 
-export function useOpenStatus(): OpenStatus | null {
+function useOpenStatus(): OpenStatus | null {
   const snap = useSyncExternalStore(
     subscribe,
     () => JSON.stringify(openStatus()),
@@ -21,38 +20,26 @@ export function useOpenStatus(): OpenStatus | null {
   return snap ? (JSON.parse(snap) as OpenStatus) : null;
 }
 
-/** Mio's weekday right now (0 = Sunday), or null before hydration. */
 function useMioDay(): number | null {
   const snap = useSyncExternalStore(subscribe, () => String(mioNow().day), () => "");
   return snap ? Number(snap) : null;
 }
 
 /** The week's hours, with today's row picked out once the browser knows the day. */
-export function HoursTable({ className = "" }: { className?: string }) {
+export function HoursTable() {
   const today = useMioDay();
-  const order = [1, 2, 3, 4, 5, 6, 0]; // Monday first
   return (
-    <dl className={className}>
-      {order.map((d) => {
+    <dl>
+      {WEEK.map((d) => {
         const h = hours[d];
         const on = today === d;
         return (
-          <div
-            key={d}
-            className="flex items-center justify-between gap-4 rounded-full px-4 py-2.5"
-            style={{ background: on ? "var(--strawberry-soft)" : undefined }}
-          >
+          <div key={d} className={`flex items-center justify-between gap-4 rounded-full px-4 py-2.5 ${on ? "bg-strawberry-soft" : ""}`}>
             <dt className="font-bold">
               {DAY_NAMES[d]}
-              {on ? (
-                <span className="ml-2 text-sm font-extrabold" style={{ color: "var(--strawberry-ink)" }}>
-                  today
-                </span>
-              ) : null}
+              {on && <span className="ml-2 text-sm font-extrabold text-strawberry-ink">today</span>}
             </dt>
-            <dd className="tabular-nums" style={{ color: h ? "var(--ink)" : "var(--ink-soft)" }}>
-              {h ? `${to12h(h.open)} – ${to12h(h.close)}` : "Closed"}
-            </dd>
+            <dd className={`tabular-nums ${h ? "" : "text-ink-soft"}`}>{hoursLabel(h)}</dd>
           </div>
         );
       })}
@@ -60,63 +47,42 @@ export function HoursTable({ className = "" }: { className?: string }) {
   );
 }
 
-/** A small live open/closed line, for page headers. */
-export function OpenChip({ className = "" }: { className?: string }) {
+/** Open or closed in one small line, on a strawberry band. */
+export function OpenChip() {
   const s = useOpenStatus();
   return (
-    <span className={`inline-flex items-center gap-2 font-bold ${className}`} role="status" aria-live="polite">
-      <span
-        className="h-2.5 w-2.5 rounded-full"
-        style={{ background: !s ? "var(--rim)" : s.open ? "var(--kiwi)" : "var(--mango)" }}
-        aria-hidden="true"
-      />
-      {s ? `${s.headline} ${s.detail}`.replace("!", "") : " "}
+    <span className="inline-flex items-center gap-2 rounded-full bg-sticker/10 px-4 py-2 font-bold" role="status" aria-live="polite">
+      <span className={`h-2.5 w-2.5 rounded-full ${!s ? "bg-rim" : s.open ? "bg-kiwi" : "bg-mango"}`} aria-hidden="true" />
+      {s ? `${s.headline} ${s.detail}` : " "}
     </span>
   );
 }
 
-/**
- * Mio Social's open sign: the wooden A-frame easel they stand beside the
- * trailer window, its white board lettered in pink and teal marker.
- */
-export default function OpenSign({ className = "" }: { className?: string }) {
+/** The wooden easel they stand beside the trailer window, lettered in marker. As wide as what it stands in. */
+export default function OpenSign() {
   const s = useOpenStatus();
-  const open = s?.open ?? false;
-  const ink = !s ? "var(--teal-deep)" : open ? "var(--teal-deep)" : "var(--strawberry-deep)";
+  const closed = s?.open === false;
 
   return (
-    // A size container: the lettering scales with the sign, never the screen.
-    <div
-      className={`@container ${/\b(absolute|fixed)\b/.test(className) ? "" : "relative"} ${className}`}
-      role="status"
-      aria-live="polite"
-    >
-      {/* the easel: two wooden legs and a crossbar, drawn behind the board */}
+    <div className="@container relative" role="status" aria-live="polite">
       <svg viewBox="0 0 200 260" className="block w-full" aria-hidden="true">
         <defs>
           <linearGradient id="easel-wood" x1="0" x2="1">
-            <stop offset="0" stopColor="#D8B07A" />
-            <stop offset="1" stopColor="#C49560" />
+            <stop offset="0" stopColor="var(--wood)" />
+            <stop offset="1" stopColor="var(--wood-dark)" />
           </linearGradient>
         </defs>
         <path d="M36 0 H52 L28 258 H12 Z" fill="url(#easel-wood)" />
         <path d="M148 0 H164 L188 258 H172 Z" fill="url(#easel-wood)" />
-        <rect x="30" y="196" width="140" height="10" rx="3" fill="#C49560" />
-        {/* the board in its frame */}
-        <rect x="22" y="10" width="156" height="176" rx="8" fill="#D8B07A" />
-        <rect x="30" y="18" width="140" height="160" rx="4" fill="#FFFFFF" />
-        {/* a faint marker smudge, like a well-used whiteboard */}
-        <path d="M44 150 Q90 142 156 152" stroke="rgba(18,54,54,0.06)" strokeWidth="10" fill="none" strokeLinecap="round" />
+        <rect x="30" y="196" width="140" height="10" rx="3" fill="var(--wood-dark)" />
+        <rect x="22" y="10" width="156" height="176" rx="8" fill="var(--wood)" />
+        <rect x="30" y="18" width="140" height="160" rx="4" fill="var(--sticker)" />
+        <path d="M44 150 Q90 142 156 152" stroke="var(--marker-smudge)" strokeWidth="10" fill="none" strokeLinecap="round" />
       </svg>
 
-      {/* the lettering, set in HTML so it stays crisp and readable */}
       <div className="absolute inset-x-[16%] top-[8%] flex h-[60%] flex-col items-center justify-center text-center">
-        <p className="font-hand text-[14cqw] leading-[0.95]" style={{ color: ink }}>
-          {s ? s.headline : "Hello!"}
-        </p>
-        <p className="font-hand mt-[2cqw] text-[9cqw] leading-tight" style={{ color: "var(--ink)" }}>
-          {s ? s.detail : "come say hi"}
-        </p>
+        <p className={`font-hand text-[14cqw] leading-[0.95] ${closed ? "text-strawberry-deep" : "text-teal-deep"}`}>{s ? `${s.headline}${s.open ? "!" : ""}` : "Hello!"}</p>
+        <p className="mt-[2cqw] font-hand text-[9cqw] leading-tight text-ink">{s ? s.detail : "come say hi"}</p>
       </div>
     </div>
   );

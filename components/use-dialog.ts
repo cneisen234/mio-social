@@ -1,16 +1,9 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Accessible overlay behavior for the phone menu. While `open`:
- *   - moves keyboard focus into the overlay (first focusable element),
- *   - traps Tab / Shift+Tab inside it,
- *   - closes on Escape,
- *   - locks body scroll,
- * and on close restores focus to whatever was focused before it opened (the
- * hamburger button). `ref` points at the overlay container; `onClose` is kept in
- * a ref so the effect isn't re-run (and focus isn't yanked) on parent re-renders.
- * `toggleRef` is the hamburger, which stays on screen as the close (X) button
- * while the menu is open: it joins the Tab loop so keyboard users can reach it.
+ * What anything over the page does while it's open: the cursor goes into it and stays there, Escape closes it, the page
+ * behind stands still, and closed, the cursor goes back to what opened it.
+ * `toggleRef`: a menu button that stays on screen as the × joins the Tab loop.
  */
 export function useDialog(
   open: boolean,
@@ -62,12 +55,19 @@ export function useDialog(
       }
     };
 
+    // A phone turned sideways can swap the menu for the header's links: a menu nobody sees mustn't hold the page still
+    const onResize = () => {
+      if (!node?.getClientRects().length) onCloseRef.current();
+    };
+
     document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     return () => {
       document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
       document.body.style.overflow = prevOverflow;
       previouslyFocused?.focus?.();
     };
