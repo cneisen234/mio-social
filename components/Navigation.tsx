@@ -32,7 +32,12 @@ export default function Navigation({ links }: { links: readonly NavLink[] }) {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-200 ${scrolled || open ? "bg-badge/92" : "bg-badge/0"} ${scrolled ? "shadow-(--shadow-line) backdrop-blur-[10px]" : ""}`}>
+    <header className="sticky top-0 z-50">
+      {/* Its own layer: a blur on the header itself would hold the phone menu inside the header's height */}
+      <div
+        className={`absolute inset-0 -z-10 transition-[background-color,box-shadow] duration-200 ${open ? "bg-badge" : scrolled ? "bg-badge/92" : "bg-badge/0"} ${scrolled ? "shadow-(--shadow-line) backdrop-blur-[10px]" : ""}`}
+        aria-hidden="true"
+      />
       <nav className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-4 px-4" aria-label="Main">
         <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
           <Badge size={52} preload className="h-[52px] w-[52px] drop-shadow-sm" />
