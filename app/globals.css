@@ -25,8 +25,6 @@
   --mango-soft: #FDF0CF;
   --mango-light: #FBE0A0;       /* mango, lightened for small text on --teal-deep (4.5:1; --mango is 3.2:1) */
   --kiwi: #AECC36;              /* the kiwi slice */
-  --leaf: #4E9A48;              /* the tropical leaves */
-  --blueberry: #3660A2;         /* the blueberries */
 
   /* The menu's cards for the short sections */
   --mango-field: color-mix(in srgb, var(--mango) 30%, var(--sticker));
@@ -34,23 +32,22 @@
   --kiwi-field: color-mix(in srgb, var(--kiwi) 36%, var(--sticker));
   --aqua-field: color-mix(in srgb, var(--aqua) 28%, var(--sticker));
 
-  /* Only in the drawings: the fruit, the easel, the scoop, the cups */
-  --strawberry-seed: #FDE3A0;
-  --banana: #F7D04A;
-  --banana-stem: #5A3A2A;
-  --kiwi-skin: #8A6A3A;
-  --kiwi-light: #C9DE6A;
-  --kiwi-heart: #F4F6DC;
-  --kiwi-seed: #1E2416;
-  --blueberry-deep: #233F75;
-  --wood: #D8B07A;
-  --wood-dark: #C49560;
+  /* Only in the drawings: the easel and the scoop */
+  --wood-lit: #E4C08C;
+  --wood: #D0A063;
+  --wood-dark: #B98646;
+  --wood-back: #9C7038;
   --powder: #F3EAD8;
   --powder-edge: #E2CDA8;
-  --cup-line: rgba(18, 54, 54, 0.28);
-  --cup-shade: rgba(18, 54, 54, 0.07);
-  --pearl-shade: rgba(18, 54, 54, 0.14);
   --marker-smudge: rgba(18, 54, 54, 0.06);
+
+  /* Their trailer, from the photos: its hot pink side, the black trim, and the grass it stands on */
+  --trailer: #BE1867;
+  --trailer-lit: #D02D7C;
+  --trailer-under: #43293A;       /* the hatch's underside, in its own shade */
+  --trailer-trim: #1D2931;
+  --metal: #C9D6D6;
+  --grass: #8DBA57;
 
   /* Neutrals */
   --badge: #F9F9F3;             /* the badge's cream-white circle: page background */
@@ -83,6 +80,7 @@
   --shadow-lifted: 0 10px 20px rgba(18, 54, 54, 0.16);
   --photo-shade: rgba(18, 54, 54, 0.18);
   --shadow-line: 0 1px 0 var(--rim);
+  --shadow-picked: 0 0 0 5px var(--strawberry-deep);   /* round the fruit that was picked */
   --shadow-seam: 1px 0 0 var(--sticker);   /* closes the hairline between two labels */
   --drop-badge: 0 18px 30px rgba(18, 54, 54, 0.18);
   --drop-cup: 0 10px 14px rgba(18, 54, 54, 0.2);
@@ -230,9 +228,87 @@ main:focus { outline: none; }
   --photo-shade: rgba(18, 54, 54, 0.22);
 }
 
-/* A page that ends on the dark teal band: the footer's swirl starts in teal */
-body:has([data-ends="teal"]) footer {
-  --footer-swirl: var(--teal-deep);
+/* The trailer. --u: one unit of its picture, which is 800 tall with the window in the middle. */
+.trailer {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(var(--trailer) 60%, var(--grass) 60%);
+  color: var(--sticker);
+}
+.trailer-scene {
+  --u: min(100cqw / 660, 0.9px);
+  position: relative;
+  height: calc(690 * var(--u));
+}
+.trailer-picture {
+  position: absolute;
+  top: calc(-60 * var(--u));
+  left: calc(50% - 1202 * var(--u));
+  width: calc(2200 * var(--u));
+  height: calc(800 * var(--u));
+}
+.trailer-words {
+  padding: 3.5rem 1rem 1.75rem;
+  text-align: center;
+}
+.trailer-easel {
+  position: relative;
+  width: 220px;
+  margin: -84px auto 0;
+  padding-bottom: 1.25rem;
+}
+/* On a phone the lettering is over the window; from here on it's on the trailer's side. */
+@media (width < 64rem) {
+  .trailer {
+    display: flex;
+    flex-direction: column;
+  }
+  .trailer-side {
+    order: -1;
+  }
+}
+@media (width >= 64rem) {
+  .trailer-scene {
+    --u: min(100cqw / 1440, 1.075px);
+    height: calc(800 * var(--u));
+  }
+  .trailer-picture {
+    top: 0;
+    left: calc(50% - 1100 * var(--u));
+  }
+  /* The shine on the trailer's side, toned down behind the lettering (white on it 4.9:1) */
+  .trailer-scene::after {
+    content: "";
+    position: absolute;
+    inset: 4.5% 0 19%;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--trailer) 55%, transparent) 24%, transparent 40%);
+  }
+  .trailer-side {
+    position: absolute;
+    inset: 4.5% 0 19%;
+    display: flex;
+    align-items: center;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+    pointer-events: none;
+  }
+  .trailer-words {
+    padding: 0;
+    width: 29cqw;
+    max-width: 21rem;
+    text-align: left;
+    pointer-events: auto;
+  }
+  .trailer-easel {
+    position: absolute;
+    right: max(1rem, 50% - 38rem);
+    bottom: 2%;
+    width: min(18.5cqw, 262px);
+    margin: 0;
+    padding: 0;
+  }
 }
 
 /* Buttons: glossy pills, like the shiny drips in the logo */

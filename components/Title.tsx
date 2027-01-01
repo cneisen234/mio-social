@@ -3,10 +3,10 @@ import type { ReactNode } from "react";
 const LOOKS = {
   home: "rise-in rise-in-2 mt-3 text-[clamp(3.1rem,8.6vw,6.2rem)] lowercase",
   about: "rise-in rise-in-2 mt-3 text-[clamp(3rem,7.6vw,5.6rem)] lowercase",
-  visit: "rise-in rise-in-2 mt-3 text-[clamp(3rem,8vw,5.8rem)] lowercase",
   menu: "rise-in mt-2 text-[clamp(3rem,8vw,5.4rem)] lowercase",
   message: "text-[clamp(2.8rem,8vw,4.6rem)] lowercase",
   section: "[.eyebrow+&]:mt-2 text-[clamp(2.2rem,5vw,3.4rem)] lowercase",
+  visit: "rise-in rise-in-2 mt-1 text-[clamp(3rem,5.4vw,4.9rem)] lowercase",
   saying: "[.eyebrow+&]:mt-2 text-[clamp(2rem,4.4vw,3.1rem)]",
   drinks: "[.eyebrow+&]:mt-1 text-[clamp(2rem,4.6vw,3rem)] lowercase",
   card: "text-[2rem] lowercase",

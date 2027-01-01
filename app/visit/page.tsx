@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Band from "@/components/Band";
 import { Actions, Button, TextLink } from "@/components/Button";
 import { FacebookIcon } from "@/components/Icon";
-import OpenSign, { HoursTable } from "@/components/OpenSign";
+import { HoursTable } from "@/components/OpenSign";
 import Photo from "@/components/Photo";
 import Swirl from "@/components/Swirl";
 import Title, { Eyebrow } from "@/components/Title";
+import Trailer from "@/components/Trailer";
 import { shop } from "@/lib/mio-social";
 
 export const metadata: Metadata = {
@@ -16,34 +17,31 @@ export const metadata: Metadata = {
 export default function VisitPage() {
   return (
     <>
-      <section className="overflow-hidden px-4 pb-14 pt-10 md:pb-16 md:pt-14">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1.3fr_1fr]">
-          <div className="text-center md:text-left">
-            <Eyebrow rise>visit</Eyebrow>
-            <Title as="h1" look="visit">
-              come see us
-            </Title>
-            <address className="rise-in rise-in-3 mt-4 text-xl not-italic leading-relaxed">
-              {shop.address}
-              <br />
-              {shop.cityStateZip}
-            </address>
-            <div className="rise-in rise-in-4 mt-7">
-              <Actions>
-                <Button href={shop.mapsHref}>Get directions</Button>
-                <Button href="/menu" look="sticker">
-                  See the menu
-                </Button>
-              </Actions>
-            </div>
-          </div>
-          <div className="rise-in rise-in-3 mx-auto w-[210px] -rotate-2 sm:w-[250px] md:w-[280px]">
-            <OpenSign />
-          </div>
+      <Trailer>
+        <Eyebrow color="white" rise>
+          visit
+        </Eyebrow>
+        <Title as="h1" look="visit">
+          come see us
+        </Title>
+        <address className="rise-in rise-in-3 mt-4 text-xl not-italic leading-relaxed">
+          {shop.address}
+          <br />
+          {shop.cityStateZip}
+        </address>
+        <div className="rise-in rise-in-4 mt-6">
+          <Actions>
+            <Button href={shop.mapsHref} look="cream">
+              Get directions
+            </Button>
+            <Button href="/menu" look="sticker">
+              See the menu
+            </Button>
+          </Actions>
         </div>
-      </section>
+      </Trailer>
 
-      <Swirl top="var(--badge)" bottom="var(--strawberry)" />
+      <Swirl top="var(--grass)" bottom="var(--strawberry)" />
 
       <Band ground="strawberry">
         <div className="grid gap-6 md:grid-cols-[1fr_1.25fr]">

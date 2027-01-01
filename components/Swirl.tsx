@@ -1,18 +1,10 @@
-// The ribbon between two sections, from the bands of their logo's swirl. Drawn 2400 wide and cut from the middle, so it
-// keeps its shape at any width.
+import { RIBBON_HEIGHT as H, RIBBON_TOP as P } from "@/lib/ribbon";
 
 const BANDS = ["var(--strawberry)", "var(--peel)", "var(--mango)", "var(--teal)"];
 
-// The ribbon's top edge, and how thick it is at each end.
-const P = [
-  [0, 112],
-  [700, 142],
-  [1500, 14],
-  [2400, 46],
-] as const;
+// How thick the ribbon is at each end.
 const THICK_LEFT = 21;
 const THICK_RIGHT = 11;
-const H = 220;
 
 /** The line between two bands: 0 is the ribbon's top, BANDS.length its bottom. */
 function edge(j: number) {

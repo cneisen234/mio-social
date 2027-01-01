@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BobaPile from "@/components/BobaPile";
 import DrinkMenu from "@/components/DrinkMenu";
 import { OpenChip } from "@/components/OpenSign";
 import Poster from "@/components/Poster";
@@ -34,6 +35,7 @@ export default function MenuPage() {
         <Swirl top="var(--strawberry-deep)" bottom="var(--badge)" />
       </div>
       <DrinkMenu />
+      <BobaPile />
     </>
   );
 }

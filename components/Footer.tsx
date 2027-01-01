@@ -2,11 +2,11 @@ import { navLinks, shop } from "@/lib/mio-social";
 import { RECAPTCHA_SITE_KEY } from "@/lib/recaptcha-client";
 import { mioYear } from "@/lib/time";
 import { TextLink } from "./Button";
+import FooterSwirl from "./FooterSwirl";
 import HoursList from "./HoursList";
 import { FacebookIcon } from "./Icon";
 import { Badge } from "./Logo";
 import { RecaptchaNote } from "./RecaptchaNote";
-import Swirl from "./Swirl";
 import Title from "./Title";
 
 /** Kept with the page: Next won't build a page ahead of time that reads the clock by itself. */
@@ -19,8 +19,7 @@ export default async function Footer() {
   const year = await copyrightYear();
   return (
     <footer className="mt-auto bg-ink text-bone">
-      {/* starts in the color the page ends in: --footer-swirl, in globals.css */}
-      <Swirl top="var(--footer-swirl, var(--badge))" bottom="var(--ink)" flip />
+      <FooterSwirl />
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-4 pb-10 pt-12 md:grid-cols-12 md:pt-16">
         <div className="col-span-2 md:col-span-4">
           <Badge size={96} className="h-24 w-24" />

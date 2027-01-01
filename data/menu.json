@@ -1,73 +1,73 @@
 {
-  "_note": "Their full menu, from the picture Chris sent (2026-12-04): same sections, order and names. Their picture spells it \"Coramel Lattes\"; corrected here. It lists no prices. Colors are for the drawn cups.",
+  "_note": "Their full menu, from the picture Chris sent (2026-12-04): same sections, order and names. Their picture spells it \"Coramel Lattes\"; corrected here. It lists no prices. Each drink and boba has its picture in public/drinks and public/boba, by its id. Tints are for the cards behind them.",
   "categories": [
     {
       "id": "smoothies",
       "title": "Smoothies",
       "items": [
-        { "id": "peach", "name": "Peach", "look": { "top": "#FBC08A", "bottom": "#F67E30", "lid": "dome" } },
-        { "id": "mango", "name": "Mango", "look": { "top": "#F9C846", "bottom": "#F6B41E", "lid": "dome" } },
-        { "id": "hawaiian", "name": "Hawaiian", "look": { "top": "#F9DB6A", "bottom": "#F6B41E", "lid": "dome" } },
-        { "id": "strawberry", "name": "Strawberry", "look": { "top": "#F27A92", "bottom": "#EA1E54", "lid": "dome" } },
-        { "id": "strawberry-banana", "name": "Strawberry Banana", "look": { "top": "#F7B2C0", "bottom": "#EA1E54", "lid": "dome" } },
-        { "id": "banana", "name": "Banana", "look": { "top": "#F7E3A0", "bottom": "#F2CF5B", "lid": "dome" } },
-        { "id": "mixed-berry", "name": "Mixed Berry", "look": { "top": "#A98BC9", "bottom": "#6B4C9A", "lid": "dome" } }
+        { "id": "peach", "name": "Peach", "tint": "#FBC08A" },
+        { "id": "mango", "name": "Mango", "tint": "#F9C846" },
+        { "id": "hawaiian", "name": "Hawaiian", "tint": "#F9DB6A" },
+        { "id": "strawberry", "name": "Strawberry", "tint": "#F27A92" },
+        { "id": "strawberry-banana", "name": "Strawberry Banana", "tint": "#F7B2C0" },
+        { "id": "banana", "name": "Banana", "tint": "#F7E3A0" },
+        { "id": "mixed-berry", "name": "Mixed Berry", "tint": "#A98BC9" }
       ]
     },
     {
       "id": "refreshers",
       "title": "Refreshers",
       "items": [
-        { "id": "peach-mango", "name": "Peach-Mango", "look": { "top": "#FBC47A", "bottom": "#F67E30", "lid": "flat", "slices": "#F6B41E" } },
-        { "id": "strawberry-acai", "name": "Strawberry-Acai", "look": { "top": "#F7889F", "bottom": "#EA1E54", "lid": "flat", "slices": "#EA1E54" } },
-        { "id": "dragonfruit-elderberry", "name": "Dragonfruit-Elderberry", "look": { "top": "#F27BB4", "bottom": "#7A2E7E", "lid": "flat", "slices": "#F9F9F3" } },
-        { "id": "blackberry-lychee", "name": "Blackberry-Lychee", "look": { "top": "#B07AB8", "bottom": "#6E3A7E", "lid": "flat", "slices": "#F4F0E6" } },
-        { "id": "kiwi-mint", "name": "Kiwi-Mint", "look": { "top": "#CFE27A", "bottom": "#AECC36", "lid": "flat", "slices": "#AECC36" } },
-        { "id": "watermelon-mint", "name": "Watermelon-Mint", "look": { "top": "#FBA3AC", "bottom": "#F2576B", "lid": "flat", "slices": "#8CC58A" } }
+        { "id": "peach-mango", "name": "Peach-Mango", "tint": "#FBC47A" },
+        { "id": "strawberry-acai", "name": "Strawberry-Acai", "tint": "#F7889F" },
+        { "id": "dragonfruit-elderberry", "name": "Dragonfruit-Elderberry", "tint": "#F27BB4" },
+        { "id": "blackberry-lychee", "name": "Blackberry-Lychee", "tint": "#B07AB8" },
+        { "id": "kiwi-mint", "name": "Kiwi-Mint", "tint": "#CFE27A" },
+        { "id": "watermelon-mint", "name": "Watermelon-Mint", "tint": "#FBA3AC" }
       ]
     },
     {
       "id": "lemonades",
       "title": "Lemonades",
       "items": [
-        { "id": "peach-lemonade", "name": "Peach", "look": { "top": "#FBEBA0", "bottom": "#F9A45C", "lid": "flat", "slices": "#F7D84A" } },
-        { "id": "mango-lemonade", "name": "Mango", "look": { "top": "#FBEBA0", "bottom": "#F6B41E", "lid": "flat", "slices": "#F7D84A" } },
-        { "id": "strawberry-lemonade", "name": "Strawberry", "look": { "top": "#FBEBA0", "bottom": "#EA1E54", "lid": "flat", "slices": "#F7D84A" } }
+        { "id": "peach-lemonade", "name": "Peach", "tint": "#FBEBA0" },
+        { "id": "mango-lemonade", "name": "Mango", "tint": "#FBEBA0" },
+        { "id": "strawberry-lemonade", "name": "Strawberry", "tint": "#FBEBA0" }
       ]
     },
     {
       "id": "coffee",
       "title": "Coffee",
       "items": [
-        { "id": "black-coffee", "name": "Black Coffee", "look": { "top": "#B08A6E", "bottom": "#6B4330", "lid": "hot" } },
-        { "id": "caramel-lattes", "name": "Caramel Lattes", "look": { "top": "#E3C29C", "bottom": "#B8722F", "lid": "flat" } },
-        { "id": "seasonal-options", "name": "Seasonal Options", "look": { "top": "#F9B98A", "bottom": "#F67E30", "lid": "hot" } }
+        { "id": "black-coffee", "name": "Black Coffee", "tint": "#B08A6E" },
+        { "id": "caramel-lattes", "name": "Caramel Lattes", "tint": "#E3C29C" },
+        { "id": "seasonal-options", "name": "Seasonal Options", "tint": "#F9B98A" }
       ]
     },
     {
       "id": "specialty",
       "title": "Specialty Drinks",
       "items": [
-        { "id": "matcha-lattes", "name": "Matcha Lattes", "look": { "top": "#EEF0D8", "bottom": "#8FB35A", "lid": "flat" } },
-        { "id": "horchata", "name": "Horchata", "look": { "top": "#F3EAD8", "bottom": "#E2CDA8", "lid": "flat" } }
+        { "id": "matcha-lattes", "name": "Matcha Lattes", "tint": "#EEF0D8" },
+        { "id": "horchata", "name": "Horchata", "tint": "#F3EAD8" }
       ]
     },
     {
       "id": "teas",
       "title": "Teas",
       "items": [
-        { "id": "hot-tea", "name": "Hot Tea", "look": { "top": "#A9D8D4", "bottom": "#068A96", "lid": "hot" } },
-        { "id": "iced-sweet-tea", "name": "Iced Sweet Tea", "look": { "top": "#D99A4E", "bottom": "#B86A22", "lid": "flat" } }
+        { "id": "hot-tea", "name": "Hot Tea", "tint": "#A9D8D4" },
+        { "id": "iced-sweet-tea", "name": "Iced Sweet Tea", "tint": "#D99A4E" }
       ]
     }
   ],
   "boba": [
-    { "id": "peach", "name": "Peach", "color": "#F9A45C" },
-    { "id": "mango", "name": "Mango", "color": "#F7A21B" },
-    { "id": "strawberry", "name": "Strawberry", "color": "#E5304E" },
-    { "id": "watermelon", "name": "Watermelon", "color": "#F2576B" },
-    { "id": "dragonfruit", "name": "Dragonfruit", "color": "#D9227A" },
-    { "id": "green-apple", "name": "Green Apple", "color": "#9CCB3B" }
+    { "id": "peach", "name": "Peach" },
+    { "id": "mango", "name": "Mango" },
+    { "id": "strawberry", "name": "Strawberry" },
+    { "id": "watermelon", "name": "Watermelon" },
+    { "id": "dragonfruit", "name": "Dragonfruit" },
+    { "id": "green-apple", "name": "Green Apple" }
   ],
   "otherAddOns": ["Scoop of Protein", "Scoop of Collagen"]
 }

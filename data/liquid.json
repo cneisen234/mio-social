@@ -1,0 +1,17 @@
+{
+  "_note": "The liquid's colors, for the drawings that can't read globals.css. The swirl and the pours are the logo's own bands (strawberry, peel, mango, aqua, teal), and the juices are its fruit.",
+  "swirl": ["#EA1E54", "#F0452F", "#F67E30", "#F6B41E", "#2AAEA8", "#068A96"],
+  "pours": [
+    ["#EA1E54", "#F0452F", "#F6A11E"],
+    ["#F6B41E", "#2AAEA8", "#068A96"]
+  ],
+  "juices": { "strawberry": "#EA1E54", "kiwi": "#AECC36", "blueberry": "#3660A2", "hibiscus": "#E67989" },
+  "fruits": [
+    { "id": "strawberry", "name": "Strawberry", "colors": ["#EA1E54", "#F27A92", "#D91942", "#F9B4C2", "#EA1E54", "#F0506F"] },
+    { "id": "mango", "name": "Mango", "colors": ["#F6B41E", "#F9C846", "#F59A1B", "#FDE08A", "#F6B41E", "#F7A21B"] },
+    { "id": "banana", "name": "Banana", "colors": ["#F7D04A", "#F7E3A0", "#F2CF5B", "#FFF6D8", "#F7D04A", "#F4C02E"] },
+    { "id": "pineapple", "name": "Pineapple", "colors": ["#F9DB6A", "#F6B41E", "#FBE9A0", "#F7C93C", "#E9A41F", "#FCEFB0"] },
+    { "id": "kiwi", "name": "Kiwi", "colors": ["#AECC36", "#C9DE6A", "#8DB52A", "#EEF3C4", "#9DBE2C", "#4E9A48"] },
+    { "id": "blueberry", "name": "Berry", "colors": ["#6B4C9A", "#A98BC9", "#3660A2", "#C9A3D6", "#B0266E", "#4A6FB5"] }
+  ]
+}

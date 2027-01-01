@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BobaButton } from "@/components/BobaPile";
 import Cup from "@/components/Cup";
+import Flag from "@/components/Flag";
 import Title, { Eyebrow } from "@/components/Title";
 import { bobaFlavors, categories, otherAddOns } from "@/lib/menu";
 
@@ -77,44 +79,52 @@ export default function DrinkMenu() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 pb-20">
-        {long.map((c) => (
-          <section key={c.id} id={c.id} className="scroll-mt-[100px] pt-12">
-            <Title as="h2" look="drinks">
-              {c.title}
-            </Title>
-            <ul className="mt-6 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-12">
-              {c.items.map((d, i) => (
-                <li key={d.id} className={`sticker overflow-hidden text-center max-lg:last:odd:col-span-2 ${c.items.length % 3 === 1 && i < 4 ? "lg:col-span-3" : "lg:col-span-4"}`}>
-                  <div
-                    className="flex h-[150px] items-end justify-center pt-4 sm:h-[180px]"
-                    style={{ background: `color-mix(in srgb, ${d.look.top} 22%, var(--sticker))` }}
-                  >
-                    <Cup look={d.look} className="h-full w-auto" />
-                  </div>
-                  <h3 className="px-2 py-4 text-[1.15rem] leading-tight sm:text-xl">{d.name}</h3>
-                </li>
-              ))}
-            </ul>
+      <div className="mx-auto max-w-6xl px-4">
+        {long.map((c, n) => (
+          <section key={c.id} id={c.id} className={`grid scroll-mt-[100px] gap-x-4 pt-12 lg:gap-x-12 ${n % 2 ? "grid-cols-[1fr_76px] lg:grid-cols-[1fr_180px]" : "grid-cols-[76px_1fr] lg:grid-cols-[180px_1fr]"}`}>
+            {/* goes along beside the drinks on a phone */}
+            <div className={`sticky top-[150px] self-start lg:static ${n % 2 ? "order-last" : ""}`}>
+              <Flag of={c.id} />
+            </div>
+            <div>
+              <Title as="h2" look="drinks">
+                {c.title}
+              </Title>
+              <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-12">
+                {c.items.map((d, i) => (
+                  <li key={d.id} className={`sticker overflow-hidden text-center max-lg:last:odd:col-span-2 ${c.items.length % 3 === 1 && i < 4 ? "lg:col-span-3" : "lg:col-span-4"}`}>
+                    <div className="flex h-[168px] items-end justify-center pt-3 sm:h-[210px]" style={{ background: `color-mix(in srgb, ${d.tint} 26%, var(--sticker))` }}>
+                      <Cup drink={d.id} sizes="120px" className="h-full w-auto" />
+                    </div>
+                    <h3 className="px-1.5 py-4 text-[1.1rem] leading-tight sm:text-xl">{d.name}</h3>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
         ))}
 
         <div className="mt-14 grid gap-5 lg:grid-cols-2">
           {short.map((c) => (
-            <section key={c.id} id={c.id} className={`sticker flex scroll-mt-[156px] flex-col overflow-hidden ${FIELD[c.id]}`}>
-              <div className="px-6 pt-6 sm:px-8 sm:pt-7">
-                <Title as="h2" look="drinks">
-                  {c.title}
-                </Title>
+            <section key={c.id} id={c.id} className={`sticker grid scroll-mt-[156px] grid-cols-[68px_1fr] overflow-hidden sm:grid-cols-[104px_1fr] ${FIELD[c.id]}`}>
+              <div className="self-end pl-3 pt-5 sm:pl-5">
+                <Flag of={c.id} />
               </div>
-              <ul className="mt-5 grid flex-1 auto-cols-fr grid-flow-col text-center">
-                {c.items.map((d) => (
-                  <li key={d.id} className="flex flex-col items-center">
-                    <Cup look={d.look} className="relative -mb-2.5 h-[150px] w-auto sm:-mb-[13px] sm:h-[190px]" />
-                    <h3 className="w-full flex-1 bg-sticker px-2 py-5 shadow-(--shadow-seam) text-[1.1rem] leading-tight sm:text-xl">{d.name}</h3>
-                  </li>
-                ))}
-              </ul>
+              <div className="flex flex-col">
+                <div className="px-4 pt-6 sm:px-6 sm:pt-7">
+                  <Title as="h2" look="drinks">
+                    {c.title}
+                  </Title>
+                </div>
+                <ul className="mt-5 grid flex-1 auto-cols-fr grid-flow-col text-center">
+                  {c.items.map((d) => (
+                    <li key={d.id} className="flex flex-col items-center justify-end">
+                      <Cup drink={d.id} sizes="120px" className="relative -mb-1.5 h-[138px] w-auto sm:h-[200px]" />
+                      <h3 className="flex min-h-[4.6rem] w-full items-center justify-center bg-sticker px-1 py-3 shadow-(--shadow-seam) text-[1.05rem] leading-tight sm:text-xl">{d.name}</h3>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </section>
           ))}
         </div>
@@ -130,11 +140,10 @@ export default function DrinkMenu() {
               <Title as="h3" look="part">
                 Popping Boba
               </Title>
-              <ul className="mt-5 grid grid-cols-3 gap-x-2 gap-y-5 text-center lg:grid-cols-6 font-bold leading-tight">
+              <ul className="mt-5 grid grid-cols-3 gap-x-2 gap-y-5 text-center lg:grid-cols-6">
                 {bobaFlavors.map((f) => (
-                  <li key={f.id} className="flex flex-col items-center gap-2">
-                    <Pearl color={f.color} />
-                    {f.name}
+                  <li key={f.id}>
+                    <BobaButton id={f.id} name={f.name} />
                   </li>
                 ))}
               </ul>
@@ -158,16 +167,6 @@ export default function DrinkMenu() {
         <p className="mt-14 text-center font-hand text-[clamp(1.4rem,4vw,1.9rem)] leading-snug text-strawberry-deep">Made with non-GMO real fruit puree. No added sugar.</p>
       </div>
     </>
-  );
-}
-
-function Pearl({ color }: { color: string }) {
-  return (
-    <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true">
-      <circle cx="24" cy="24" r="22" fill={color} />
-      <path d="M6 30a19 19 0 0 0 36 0 22 22 0 0 1-36 0z" fill="var(--pearl-shade)" />
-      <ellipse cx="17" cy="15" rx="6" ry="4" transform="rotate(-35 17 15)" fill="var(--sticker)" opacity="0.6" />
-    </svg>
   );
 }
 
